@@ -1,0 +1,84 @@
+{
+  "name": "BillParticipant",
+  "type": "object",
+  "description": "One person on a split bill. Guests join with an invite link and a per-person secret, so every write goes through the app's own validated server functions.",
+  "properties": {
+    "bill_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name the participant chose"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Set when the participant is a signed in Penglowy member"
+    },
+    "is_guest": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_organiser": {
+      "type": "boolean",
+      "default": false
+    },
+    "secret": {
+      "type": "string",
+      "description": "Random per-person token that authorises this participant's own edits"
+    },
+    "item_ids": {
+      "type": "array",
+      "description": "Items this person is paying for",
+      "items": {
+        "type": "string"
+      }
+    },
+    "paid": {
+      "type": "boolean",
+      "default": false
+    },
+    "paid_at": {
+      "type": "string"
+    },
+    "transaction_id": {
+      "type": "string",
+      "description": "The member's own expense record, set once so a share can never be recorded twice"
+    },
+    "recorded_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "bill_id",
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

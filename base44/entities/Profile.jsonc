@@ -1,0 +1,154 @@
+{
+  "type": "object",
+  "name": "Profile",
+  "description": "A Penglowy member's money setup and their penguin companion.",
+  "properties": {
+    "display_name": {
+      "type": "string",
+      "description": "Name shown on the dashboard"
+    },
+    "currency": {
+      "type": "string",
+      "default": "MYR"
+    },
+    "monthly_income": {
+      "type": "number",
+      "default": 0
+    },
+    "monthly_budget": {
+      "type": "number",
+      "default": 0
+    },
+    "category_budgets": {
+      "type": "object",
+      "description": "Category id to monthly limit"
+    },
+    "savings_goal": {
+      "type": "number",
+      "default": 0
+    },
+    "savings_reward_month": {
+      "type": "string",
+      "description": "Month key the savings reward was paid for"
+    },
+    "pet_name": {
+      "type": "string",
+      "default": "Mochi"
+    },
+    "pet_variant": {
+      "type": "string",
+      "enum": [
+        "classic",
+        "mint",
+        "lavender"
+      ],
+      "enumColors": [
+        "purple",
+        "green",
+        "blue"
+      ],
+      "default": "classic"
+    },
+    "pet_level": {
+      "type": "number",
+      "default": 1
+    },
+    "pet_xp": {
+      "type": "number",
+      "default": 0
+    },
+    "pet_bond": {
+      "type": "number",
+      "default": 0,
+      "description": "0 to 100, speeds up experience gains"
+    },
+    "coins": {
+      "type": "number",
+      "default": 0
+    },
+    "owned_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "equipped": {
+      "type": "object",
+      "description": "Slot to outfit id"
+    },
+    "food_inventory": {
+      "type": "object",
+      "description": "Food id to count"
+    },
+    "last_record_date": {
+      "type": "string"
+    },
+    "last_pet_date": {
+      "type": "string"
+    },
+    "streak": {
+      "type": "number",
+      "default": 0
+    },
+    "login_streak": {
+      "type": "number",
+      "default": 0
+    },
+    "longest_login_streak": {
+      "type": "number",
+      "default": 0
+    },
+    "last_login_reward_date": {
+      "type": "string",
+      "description": "YYYY-MM-DD of the last claimed daily reward"
+    },
+    "onboarding_complete": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "display_name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

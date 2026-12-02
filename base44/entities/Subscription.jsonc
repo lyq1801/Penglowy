@@ -1,0 +1,125 @@
+{
+  "name": "Subscription",
+  "type": "object",
+  "description": "A recurring payment or subscription a member tracks.",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "category": {
+      "type": "string",
+      "default": "bills"
+    },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "weekly",
+        "monthly",
+        "quarterly",
+        "yearly",
+        "custom"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "green",
+        "gray"
+      ],
+      "default": "monthly"
+    },
+    "custom_days": {
+      "type": "number",
+      "description": "Interval in days when frequency is custom"
+    },
+    "next_payment_date": {
+      "type": "string",
+      "description": "YYYY-MM-DD"
+    },
+    "payment_method": {
+      "type": "string",
+      "default": "Card"
+    },
+    "description": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string",
+      "default": "receipt"
+    },
+    "color": {
+      "type": "string",
+      "default": "butter"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "paused",
+        "cancelled"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "active"
+    },
+    "reminder_days": {
+      "type": "number",
+      "default": 3
+    },
+    "last_paid_date": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "amount",
+    "next_payment_date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
