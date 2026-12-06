@@ -26,6 +26,7 @@ import { useEffect, useRef } from "react";
 import { DailyRewardDialog } from "@/components/DailyRewardDialog";
 import { Penguin } from "@/components/Penguin";
 import { PullToRefresh } from "@/components/PullToRefresh";
+import { RunningPenguin } from "@/components/pet/RunningPenguin";
 import { useAuth } from "@/lib/AuthContext";
 import { useFinance } from "@/lib/useFinance";
 import { useTheme } from "@/lib/ThemeProvider";
@@ -125,6 +126,7 @@ export function AppShell() {
   return (
     <div className="min-h-screen bg-background">
       <DailyRewardDialog />
+      <RunningPenguin />
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-border bg-card px-4 py-6 lg:flex">
         <Link to="/" className="flex items-center gap-3 px-2">
           <Penguin className="h-11 w-11" />
