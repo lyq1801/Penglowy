@@ -155,8 +155,9 @@ function PetPage() {
         </div>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.6fr)]">
-        <section className="rounded-[var(--radius)] border border-border bg-card p-5 shadow-sm lg:col-span-1">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+        <div className="space-y-4">
+        <section className="rounded-[var(--radius)] border border-border bg-card p-5 shadow-sm">
           <h2 className="text-base font-bold">Feed your penguin</h2>
           {ownedFoods.length === 0 ? (
             <div className="mt-3 rounded-2xl bg-secondary/40 p-4 text-center text-sm">
@@ -240,8 +241,9 @@ function PetPage() {
             </div>
           </div>
         </section>
-      </div>
+        </div>
 
+        <div className="space-y-4">
       <section className="rounded-[var(--radius)] border border-border bg-card p-5 shadow-sm">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-base font-bold">Achievements</h2>
@@ -250,12 +252,12 @@ function PetPage() {
           </span>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">Care for {profile.pet_name} to earn every badge.</p>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {ACHIEVEMENTS.map((achievement, index) => (
             <AchievementBadge key={achievement.id} achievement={achievement} profile={profile} index={index} />
           ))}
         </ul>
-        <div className="mt-4 grid gap-4 rounded-2xl bg-secondary/40 p-3 lg:grid-cols-2">
+        <div className="mt-4 grid gap-4 rounded-2xl bg-secondary/40 p-3 lg:grid-cols-1">
           <div>
             <p className="text-sm font-bold">Appearance journey</p>
             <ul className="mt-2 space-y-1.5">
@@ -311,6 +313,8 @@ function PetPage() {
           </div>
         </div>
       </section>
+        </div>
+      </div>
     </div>
   );
 }
