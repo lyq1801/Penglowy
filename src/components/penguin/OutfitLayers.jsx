@@ -35,33 +35,34 @@ function ClayDefs({ uid, from, to }) {
 
 function ClayBow({ from, to, knot, uid }) {
   // Sits high on the head's left, above the eye line (eyes are at y 100).
+  // Slightly shorter wings than the first pass so it reads compact.
   return (
     <g>
       <ClayDefs uid={uid} from={from} to={to} />
       {/* soft shadow beneath the whole bow */}
-      <ellipse cx="128" cy="60" rx="50" ry="10" fill={CLAY.shadow} opacity="0.18" />
+      <ellipse cx="126" cy="58" rx="40" ry="9" fill={CLAY.shadow} opacity="0.18" />
       {/* left wing — rounded clay loop folding towards the knot */}
       <path
-        d="M122 48 C 94 28, 60 32, 56 54 C 53 70, 80 78, 110 66 C 122 61, 126 54, 122 48 Z"
+        d="M122 50 C 100 34, 76 38, 73 55 C 71 67, 90 73, 112 65 C 121 61, 125 55, 122 50 Z"
         fill={`url(#clay-${uid})`}
         stroke={to}
         strokeWidth="2.5"
       />
       {/* left wing fold shadow */}
-      <path d="M110 66 C 94 72, 76 72, 64 64 C 78 78, 102 78, 114 70 Z" fill={to} opacity="0.3" />
+      <path d="M112 65 C 99 70, 85 70, 76 64 C 87 75, 105 74, 114 68 Z" fill={to} opacity="0.3" />
       {/* right wing — mirrored loop */}
       <path
-        d="M134 48 C 162 28, 196 32, 200 54 C 203 70, 176 78, 146 66 C 134 61, 130 54, 134 48 Z"
+        d="M132 50 C 154 34, 178 38, 181 55 C 183 67, 164 73, 142 65 C 133 61, 129 55, 132 50 Z"
         fill={`url(#clay-${uid})`}
         stroke={to}
         strokeWidth="2.5"
       />
       {/* right wing fold shadow */}
-      <path d="M146 66 C 162 72, 180 72, 192 64 C 178 78, 154 78, 142 70 Z" fill={to} opacity="0.3" />
+      <path d="M142 65 C 155 70, 169 70, 178 64 C 167 75, 149 74, 140 68 Z" fill={to} opacity="0.3" />
       {/* centre knot — chunky clay ball */}
-      <circle cx="128" cy="52" r="16" fill={knot} stroke={to} strokeWidth="2.5" />
-      <ellipse cx="122" cy="45" rx="6" ry="4.5" fill="#FFFFFF" opacity="0.55" />
-      <ellipse cx="134" cy="59" rx="7" ry="4" fill={to} opacity="0.35" />
+      <circle cx="127" cy="54" r="14" fill={knot} stroke={to} strokeWidth="2.5" />
+      <ellipse cx="122" cy="48" rx="5.5" ry="4" fill="#FFFFFF" opacity="0.55" />
+      <ellipse cx="132" cy="60" rx="6.5" ry="3.5" fill={to} opacity="0.35" />
     </g>
   );
 }
