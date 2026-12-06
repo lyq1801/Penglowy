@@ -90,17 +90,17 @@ function InsightsPage() {
         </div>
 
         <SectionCard title="Monthly spending" subtitle="Last six months of expenses">
-          <div className="flex h-40 items-end justify-between gap-2">
+          <div className="flex h-40 items-stretch justify-between gap-2">
             {series.map((month) => (
-              <div key={month.key} className="flex flex-1 flex-col items-center gap-2">
+              <div key={month.key} className="flex h-full flex-1 flex-col items-center gap-2">
                 <div className="flex w-full flex-1 items-end">
                   <div
                     className="w-full rounded-t-xl bg-primary transition-all"
-                    style={{ height: `${Math.max(4, (month.expense / max) * 100)}%` }}
+                    style={{ height: `${Math.max(3, (month.expense / max) * 100)}%` }}
                     title={formatMoney(month.expense, currency)}
                   />
                 </div>
-                <span className="text-xs font-bold text-muted-foreground">{month.label}</span>
+                <span className="shrink-0 text-xs font-bold text-muted-foreground">{month.label}</span>
               </div>
             ))}
           </div>
