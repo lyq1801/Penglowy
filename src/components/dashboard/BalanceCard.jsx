@@ -1,11 +1,17 @@
-import { ArrowDownLeft, ArrowUpRight, Wallet } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, CircleAlert, CircleCheck, CircleDollarSign, Wallet } from "lucide-react";
 import { SectionCard } from "@/components/SectionCard";
 import { formatMoney } from "@/lib/finance";
 import { cn } from "@/lib/utils";
 
 export function BalanceCard({ balance, income, expense, budgetLimit, budgetSpent, safeToSpend, currency }) {
   const pct = budgetLimit > 0 ? Math.min(100, (budgetSpent / budgetLimit) * 100) : 0;
+  const over = budgetLimit > 0 && budgetSpent > budgetLimit;
+  const warn = !over && pct >= 80;
   const remaining = Math.max(0, budgetLimit - budgetSpent);
+  // One icon speaks for the budget state: check (comfortable), dollar (close
+  // to the limit), alert (over). No extra text anywhere.
+  const StateIcon = over ? CircleAlert : warn ? CircleDollarSign : CircleCheck;
+  const stateTone = over ? "text-destructive" : warn ? "text-brand-peach" : "text-primary";
 
   return (
     <SectionCard
@@ -37,7 +43,10 @@ export function BalanceCard({ balance, income, expense, budgetLimit, budgetSpent
 
       <div className="mt-4">
         <div className="flex items-center justify-between text-sm font-bold">
-          <span className="text-muted-foreground">Monthly budget</span>
+          <span className="flex items-center gap-1.5">
+            <StateIcon className={cn("h-4 w-4", stateTone)} aria-hidden="true" />
+            <span className="text-muted-foreground">Monthly budget</span>
+          </span>
           <span className="tabular">{Math.round(pct)}%</span>
         </div>
         <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-muted">

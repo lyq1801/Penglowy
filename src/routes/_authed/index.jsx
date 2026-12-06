@@ -9,6 +9,7 @@ import { PetStatusCard } from "@/components/dashboard/PetStatusCard";
 import { RecentTransactions } from "@/components/dashboard/RecentTransactions";
 import { InsightCallout } from "@/components/dashboard/InsightCallout";
 import { QuickActions } from "@/components/dashboard/QuickActions";
+import { BudgetAlert } from "@/components/dashboard/BudgetAlert";
 import { SplitBanner } from "@/components/dashboard/SplitBanner";
 import { UpcomingPayments } from "@/components/dashboard/UpcomingPayments";
 import { WeeklyReportCard } from "@/components/dashboard/WeeklyReportCard";
@@ -98,6 +99,14 @@ function HomePage() {
       />
 
       <QuickActions />
+
+      <BudgetAlert
+        pct={pct}
+        over={summary.budgetLimit > 0 && summary.expense > summary.budgetLimit}
+        remaining={summary.expense - summary.budgetLimit}
+        currency={currency}
+        formatMoney={formatMoney}
+      />
 
       <SplitBanner />
 
