@@ -6,7 +6,7 @@ import { BackHeader } from "@/components/BackHeader";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { SectionCard } from "@/components/SectionCard";
 import { buildContext } from "@/lib/aiContext";
-import { detectBehaviour, monthlySeries, predictMonth, summarize } from "@/lib/analytics";
+import { dailySeries, detectBehaviour, monthlySeries, predictMonth, summarize, weeklySeries } from "@/lib/analytics";
 import { categoryLabel, formatMoney } from "@/lib/finance";
 import { aiInsights } from "@/lib/server-fns";
 import { useFinance } from "@/lib/useFinance";
@@ -22,7 +22,8 @@ function InsightsPage() {
   const summary = summarize(transactions, profile);
   const prediction = predictMonth(summary);
   const behaviour = detectBehaviour(transactions);
-  const series = monthlySeries(transactions, 6);
+  const [chartRange, setChartRange] = useState("monthly");
+  const series = chartRange === "daily" ? dailySeries(transactions, 7) : chartRange === "weekly" ? weeklySeries(transactions, 6) : monthlySeries(transactions, 6);
   const max = Math.max(...series.map((month) => month.expense), 1);
   const runInsights = useServerFn(aiInsights);
 
@@ -89,7 +90,28 @@ function InsightsPage() {
           </div>
         </div>
 
-        <SectionCard title="Monthly spending" subtitle="Last six months of expenses">
+        <SectionCard
+          title="Spending"
+          subtitle={chartRange === "daily" ? "Expenses per day, last 7 days" : chartRange === "weekly" ? "Expenses per week, last 6 weeks" : "Last six months of expenses"}
+        >
+          <div className="mb-3 flex gap-1.5">
+            {[
+              { id: "daily", label: "Daily" },
+              { id: "weekly", label: "Weekly" },
+              { id: "monthly", label: "Monthly" },
+            ].map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setChartRange(option.id)}
+                className={`h-9 rounded-full px-4 text-sm font-bold transition-colors ${
+                  chartRange === option.id ? "bg-primary text-primary-foreground shadow-sm" : "bg-muted text-muted-foreground hover:bg-secondary"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
           <div className="flex h-40 items-stretch justify-between gap-2">
             {series.map((month) => (
               <div key={month.key} className="flex h-full flex-1 flex-col items-center gap-2">

@@ -107,3 +107,42 @@ export function monthlySeries(transactions = [], months = 6) {
     };
   });
 }
+
+// The last `days` calendar days (including today), one bar per day.
+export function dailySeries(transactions = [], days = 7) {
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Array.from({ length: days }, (_, index) => {
+    const date = new Date(startOfToday.getTime() - (days - 1 - index) * 86400000);
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    const rows = transactions.filter((t) => String(t.date || "") === key);
+    return {
+      key,
+      label: date.toLocaleDateString("en-US", { weekday: "short" }),
+      expense: sum(rows.filter((t) => t.type === "expense")),
+      income: sum(rows.filter((t) => t.type === "income")),
+    };
+  });
+}
+
+// The last `weeks` calendar weeks, Monday to Sunday, one bar per week.
+export function weeklySeries(transactions = [], weeks = 6) {
+  const now = new Date();
+  // Monday of the current week
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  return Array.from({ length: weeks }, (_, index) => {
+    const start = new Date(monday.getTime() - (weeks - 1 - index) * 7 * 86400000);
+    const end = new Date(start.getTime() + 7 * 86400000);
+    const rows = transactions.filter((t) => {
+      if (!t.date || t.type !== "expense") return false;
+      const d = new Date(t.date);
+      return d >= start && d < end;
+    });
+    return {
+      key: start.toISOString().slice(0, 10),
+      label: start.toLocaleDateString("en-US", { day: "numeric", month: "short" }),
+      expense: sum(rows),
+      income: 0,
+    };
+  });
+}
