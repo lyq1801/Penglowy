@@ -33,6 +33,14 @@
     --brand-sky: #d6e9ff;
     --brand-ink: #3d344b;
 
+    /* RGB channels for Tailwind opacity modifiers (bg-brand-pink/60, …). */
+    --brand-pink-rgb: 255 183 178;
+    --brand-mint-rgb: 226 240 203;
+    --brand-lavender-rgb: 243 229 245;
+    --brand-peach-rgb: 255 227 201;
+    --brand-butter-rgb: 255 243 196;
+    --brand-sky-rgb: 214 233 255;
+
     /* Ink for a category glyph sitting on its pastel tone. */
     --ink-pink: #a8534c;
     --ink-mint: #5c7a3f;
@@ -92,6 +100,14 @@
     --brand-butter: #6b6141;
     --brand-sky: #3a4a5e;
     --brand-ink: #f6f1ea;
+
+    /* RGB channels for Tailwind opacity modifiers (bg-brand-pink/60, …). */
+    --brand-pink-rgb: 138 90 87;
+    --brand-mint-rgb: 76 90 60;
+    --brand-lavender-rgb: 74 63 85;
+    --brand-peach-rgb: 107 78 58;
+    --brand-butter-rgb: 107 97 65;
+    --brand-sky-rgb: 58 74 94;
 
     --ink-pink: #ffc9c4;
     --ink-mint: #d3e8b4;

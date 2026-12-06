@@ -47,12 +47,12 @@ export default {
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
   			brand: {
-  				pink: 'var(--brand-pink)',
-  				mint: 'var(--brand-mint)',
-  				lavender: 'var(--brand-lavender)',
-  				peach: 'var(--brand-peach)',
-  				butter: 'var(--brand-butter)',
-  				sky: 'var(--brand-sky)',
+  				pink: 'rgb(var(--brand-pink-rgb) / <alpha-value>)',
+  				mint: 'rgb(var(--brand-mint-rgb) / <alpha-value>)',
+  				lavender: 'rgb(var(--brand-lavender-rgb) / <alpha-value>)',
+  				peach: 'rgb(var(--brand-peach-rgb) / <alpha-value>)',
+  				butter: 'rgb(var(--brand-butter-rgb) / <alpha-value>)',
+  				sky: 'rgb(var(--brand-sky-rgb) / <alpha-value>)',
   				ink: 'var(--brand-ink)'
   			},
   			chart: {
