@@ -37,27 +37,30 @@ function ClayBow({ from, to, knot, uid }) {
   return (
     <g>
       <ClayDefs uid={uid} from={from} to={to} />
-      {/* shadow under the knot */}
-      <ellipse cx="100" cy="98" rx="30" ry="10" fill={CLAY.shadow} opacity="0.18" />
-      {/* left wing — rounded clay loop */}
+      {/* soft shadow beneath the whole bow */}
+      <ellipse cx="130" cy="94" rx="52" ry="10" fill={CLAY.shadow} opacity="0.18" />
+      {/* left wing — rounded clay loop folding towards the knot */}
       <path
-        d="M96 80 C 62 58, 34 66, 40 92 C 44 110, 72 110, 96 92 C 100 89, 100 84, 96 80 Z"
+        d="M124 82 C 96 62, 62 66, 58 88 C 55 104, 82 112, 112 100 C 124 95, 128 88, 124 82 Z"
         fill={`url(#clay-${uid})`}
         stroke={to}
         strokeWidth="2.5"
       />
-      {/* right wing */}
+      {/* left wing fold shadow */}
+      <path d="M112 100 C 96 106, 78 106, 66 98 C 80 112, 104 112, 116 104 Z" fill={to} opacity="0.3" />
+      {/* right wing — mirrored loop */}
       <path
-        d="M96 80 C 66 60, 52 84, 70 100 C 84 112, 100 98, 100 88 Z"
+        d="M136 82 C 164 62, 198 66, 202 88 C 205 104, 178 112, 148 100 C 136 95, 132 88, 136 82 Z"
         fill={`url(#clay-${uid})`}
         stroke={to}
-        strokeWidth="2"
-        opacity="0.92"
+        strokeWidth="2.5"
       />
+      {/* right wing fold shadow */}
+      <path d="M148 100 C 164 106, 182 106, 194 98 C 180 112, 156 112, 144 104 Z" fill={to} opacity="0.3" />
       {/* centre knot — chunky clay ball */}
-      <circle cx="97" cy="84" r="15" fill={knot} stroke={to} strokeWidth="2.5" />
-      <ellipse cx="92" cy="78" rx="6" ry="4.5" fill="#FFFFFF" opacity="0.55" />
-      <ellipse cx="103" cy="91" rx="7" ry="4" fill={to} opacity="0.35" />
+      <circle cx="130" cy="86" r="16" fill={knot} stroke={to} strokeWidth="2.5" />
+      <ellipse cx="124" cy="79" rx="6" ry="4.5" fill="#FFFFFF" opacity="0.55" />
+      <ellipse cx="136" cy="93" rx="7" ry="4" fill={to} opacity="0.35" />
     </g>
   );
 }
@@ -300,23 +303,26 @@ function ClayShirt({ uid, from, to, trim, buttons }) {
   return (
     <g>
       <ClayDefs uid={uid} from={from} to={to} />
-      {/* cosy clay sweater wrapping the belly */}
+      {/* cosy clay sweater wrapping the belly: follows the artwork's body curve,
+          under the scarf (y 218) down to just above the feet (y 350) */}
       <path
-        d="M112 208 C 118 196, 150 188, 204 188 C 258 188, 290 196, 296 208 C 302 244, 292 296, 204 296 C 116 296, 106 244, 112 208 Z"
+        d="M100 232 C 100 218, 150 210, 204 210 C 258 210, 308 218, 308 232 C 312 268, 306 330, 204 334 C 102 330, 96 268, 100 232 Z"
         fill={`url(#clay-${uid})`}
         stroke={to}
         strokeWidth="3"
       />
-      {/* collar */}
-      <path d="M138 200 C 164 214, 244 214, 270 200" fill="none" stroke={trim} strokeWidth="12" strokeLinecap="round" />
-      {/* sleeve seams */}
-      <path d="M126 210 C 120 240, 122 268, 132 288" fill="none" stroke={to} strokeWidth="3" opacity="0.6" />
-      <path d="M282 210 C 288 240, 286 268, 276 288" fill="none" stroke={to} strokeWidth="3" opacity="0.6" />
-      {/* soft highlight */}
-      <ellipse cx="160" cy="222" rx="24" ry="12" fill="#FFFFFF" opacity="0.3" />
-      {/* shell buttons */}
-      <circle cx="204" cy="238" r="7" fill={buttons} stroke={to} strokeWidth="2" />
-      <circle cx="204" cy="262" r="7" fill={buttons} stroke={to} strokeWidth="2" />
+      {/* collar tucked under the scarf */}
+      <path d="M132 224 C 164 240, 244 240, 276 224" fill="none" stroke={trim} strokeWidth="14" strokeLinecap="round" />
+      {/* sleeve seams along the body sides */}
+      <path d="M112 240 C 104 274, 108 308, 124 326" fill="none" stroke={to} strokeWidth="3.5" opacity="0.6" />
+      <path d="M296 240 C 304 274, 300 308, 284 326" fill="none" stroke={to} strokeWidth="3.5" opacity="0.6" />
+      {/* soft top-left highlight */}
+      <ellipse cx="156" cy="252" rx="30" ry="16" fill="#FFFFFF" opacity="0.32" />
+      {/* shell buttons down the front */}
+      <circle cx="204" cy="272" r="8" fill={buttons} stroke={to} strokeWidth="2" />
+      <ellipse cx="201" cy="269" rx="3" ry="2" fill="#FFFFFF" opacity="0.6" />
+      <circle cx="204" cy="298" r="8" fill={buttons} stroke={to} strokeWidth="2" />
+      <ellipse cx="201" cy="295" rx="3" ry="2" fill="#FFFFFF" opacity="0.6" />
     </g>
   );
 }
@@ -332,19 +338,20 @@ export function BodyWear({ id, uidSuffix = "" }) {
     return (
       <g>
         <ClayDefs uid={uid} from="#FFDFE9" to="#F2A0B4" />
-        {/* swishy clay dress */}
+        {/* swishy clay dress, fitted to the body and flaring at the hem */}
         <path
-          d="M130 196 C 150 188, 258 188, 278 196 C 296 244, 312 296, 204 306 C 96 296, 112 244, 130 196 Z"
+          d="M108 230 C 108 216, 150 208, 204 208 C 258 208, 300 216, 300 230 C 316 274, 326 322, 204 330 C 82 322, 92 274, 108 230 Z"
           fill={`url(#clay-${uid})`}
           stroke="#E86C7E"
           strokeWidth="3"
         />
-        {/* sash */}
-        <path d="M136 228 C 168 240, 240 240, 272 228" fill="none" stroke="#FFB3C7" strokeWidth="14" strokeLinecap="round" />
+        {/* sash under the scarf */}
+        <path d="M120 244 C 168 258, 240 258, 288 244" fill="none" stroke="#FFB3C7" strokeWidth="16" strokeLinecap="round" />
         {/* ribbon bow at the chest */}
-        <circle cx="204" cy="230" r="10" fill="#FF9DB1" stroke="#E86C7E" strokeWidth="2.5" />
-        <ellipse cx="200" cy="226" rx="4" ry="3" fill="#FFFFFF" opacity="0.6" />
-        <ellipse cx="176" cy="260" rx="20" ry="10" fill="#FFFFFF" opacity="0.25" />
+        <circle cx="204" cy="252" r="11" fill="#FF9DB1" stroke="#E86C7E" strokeWidth="2.5" />
+        <ellipse cx="200" cy="248" rx="4" ry="3" fill="#FFFFFF" opacity="0.6" />
+        {/* hem highlight */}
+        <ellipse cx="156" cy="296" rx="26" ry="12" fill="#FFFFFF" opacity="0.25" />
       </g>
     );
   }
@@ -353,29 +360,29 @@ export function BodyWear({ id, uidSuffix = "" }) {
     return (
       <g>
         <ClayDefs uid={uid} from="#DBEAFB" to="#9FBCDF" />
-        {/* winter coat */}
+        {/* winter coat with a fluffy collar */}
         <path
-          d="M112 206 C 118 194, 150 186, 204 186 C 258 186, 290 194, 296 206 C 304 246, 294 300, 204 302 C 114 300, 104 246, 112 206 Z"
+          d="M100 234 C 100 218, 150 210, 204 210 C 258 210, 308 218, 308 234 C 314 272, 308 330, 204 336 C 100 330, 94 272, 100 234 Z"
           fill={`url(#clay-${uid})`}
           stroke="#8FADCF"
           strokeWidth="3"
         />
-        {/* fluffy clay collar */}
+        {/* fluffy clay collar peeking under the scarf */}
         <path
-          d="M130 202 C 150 190, 258 190, 278 202 C 272 216, 254 222, 204 222 C 154 222, 136 216, 130 202 Z"
+          d="M124 228 C 150 216, 258 216, 284 228 C 278 244, 254 250, 204 250 C 154 250, 130 244, 124 228 Z"
           fill="#FFF7EA"
           stroke="#E3D3B8"
           strokeWidth="3"
         />
-        <ellipse cx="164" cy="204" rx="12" ry="7" fill="#FFFFFF" opacity="0.8" />
-        <ellipse cx="244" cy="204" rx="12" ry="7" fill="#FFFFFF" opacity="0.8" />
+        <ellipse cx="160" cy="232" rx="14" ry="8" fill="#FFFFFF" opacity="0.8" />
+        <ellipse cx="248" cy="232" rx="14" ry="8" fill="#FFFFFF" opacity="0.8" />
         {/* centre seam + poms */}
-        <path d="M204 224 L 204 296" stroke="#9FBCDF" strokeWidth="4" />
-        <circle cx="218" cy="242" r="6" fill="#FFF7EA" stroke="#E3D3B8" strokeWidth="2" />
-        <circle cx="218" cy="268" r="6" fill="#FFF7EA" stroke="#E3D3B8" strokeWidth="2" />
+        <path d="M204 252 L 204 330" stroke="#9FBCDF" strokeWidth="4" />
+        <circle cx="218" cy="276" r="7" fill="#FFF7EA" stroke="#E3D3B8" strokeWidth="2" />
+        <circle cx="218" cy="304" r="7" fill="#FFF7EA" stroke="#E3D3B8" strokeWidth="2" />
         {/* arm seams */}
-        <path d="M124 214 C 118 244, 120 272, 132 292" fill="none" stroke="#9FBCDF" strokeWidth="3" opacity="0.7" />
-        <path d="M284 214 C 290 244, 288 272, 276 292" fill="none" stroke="#9FBCDF" strokeWidth="3" opacity="0.7" />
+        <path d="M110 246 C 102 278, 106 308, 124 328" fill="none" stroke="#9FBCDF" strokeWidth="3.5" opacity="0.7" />
+        <path d="M298 246 C 306 278, 302 308, 284 328" fill="none" stroke="#9FBCDF" strokeWidth="3.5" opacity="0.7" />
       </g>
     );
   }
