@@ -9,6 +9,7 @@ import {
   Layers,
   LogOut,
   MessageCircle,
+  Moon,
   PawPrint,
   PieChart,
   PiggyBank,
@@ -17,6 +18,7 @@ import {
   ScanLine,
   Settings,
   Store,
+  Sun,
   Target,
   Wallet,
 } from "lucide-react";
@@ -26,8 +28,27 @@ import { Penguin } from "@/components/Penguin";
 import { PullToRefresh } from "@/components/PullToRefresh";
 import { useAuth } from "@/lib/AuthContext";
 import { useFinance } from "@/lib/useFinance";
+import { useTheme } from "@/lib/ThemeProvider";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
+
+// One-tap dark/light switch. Sun shows in light mode (tap for dark), moon in
+// dark mode (tap for light).
+function ThemeToggle() {
+  const { resolved, toggle } = useTheme();
+  const dark = resolved === "dark";
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      title={dark ? "Switch to light mode" : "Switch to dark mode"}
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+    >
+      {dark ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
+    </button>
+  );
+}
 
 const NAV = [
   { label: "Home", to: "/", icon: HomeIcon },
@@ -146,6 +167,12 @@ export function AppShell() {
       </aside>
 
       <div className="lg:pl-64">
+        {/* Desktop top-right corner: theme switch floats above the page. */}
+        <div className="fixed right-4 top-4 z-40 hidden lg:block">
+          <div className="rounded-full border border-border bg-card/90 shadow-sm backdrop-blur">
+            <ThemeToggle />
+          </div>
+        </div>
         <header className="safe-top sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur lg:hidden">
           <div className="flex items-center justify-between px-4 py-2.5">
             <Link to="/" className="flex items-center gap-2">
@@ -157,6 +184,7 @@ export function AppShell() {
                 <Coins className="h-4 w-4" aria-hidden="true" />
                 {liveCoins}
               </span>
+              <ThemeToggle />
               <Link
                 to="/settings"
                 aria-label="Account settings"
