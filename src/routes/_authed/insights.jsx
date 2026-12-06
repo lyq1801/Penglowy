@@ -1,14 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { Loader2, Sparkles } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useState } from "react";
 import { BackHeader } from "@/components/BackHeader";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { SectionCard } from "@/components/SectionCard";
-import { buildContext } from "@/lib/aiContext";
 import { dailySeries, detectBehaviour, monthlySeries, predictMonth, summarize, weeklySeries } from "@/lib/analytics";
 import { categoryLabel, formatMoney } from "@/lib/finance";
-import { aiInsights } from "@/lib/server-fns";
 import { useFinance } from "@/lib/useFinance";
 
 export const Route = createFileRoute("/_authed/insights")({
@@ -25,38 +21,6 @@ function InsightsPage() {
   const [chartRange, setChartRange] = useState("monthly");
   const series = chartRange === "daily" ? dailySeries(transactions, 7) : chartRange === "weekly" ? weeklySeries(transactions, 6) : monthlySeries(transactions, 6);
   const max = Math.max(...series.map((month) => month.expense), 1);
-  const runInsights = useServerFn(aiInsights);
-
-  const context = useMemo(
-    () => buildContext({ profile, summary, prediction, behaviour }),
-    [profile, summary, prediction, behaviour],
-  );
-
-  const [brief, setBrief] = useState(null);
-  const [briefBusy, setBriefBusy] = useState(false);
-  const briefRef = useRef(null);
-  const started = useRef(false);
-
-  useEffect(() => {
-    const node = briefRef.current;
-    if (!node || !profile || started.current) return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0].isIntersecting || started.current) return;
-        started.current = true;
-        observer.disconnect();
-        setBriefBusy(true);
-        runInsights({ data: { context } })
-          .then((result) => setBrief(result))
-          .catch(() => setBrief(null))
-          .finally(() => setBriefBusy(false));
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [profile, context, runInsights]);
-
   const categories = Object.entries(summary.byCategory).sort((a, b) => b[1] - a[1]);
   const comparison = summary.prevExpense > 0 ? Math.round(((summary.expense - summary.prevExpense) / summary.prevExpense) * 100) : null;
 
@@ -184,34 +148,7 @@ function InsightsPage() {
           </SectionCard>
         </div>
 
-        <div ref={briefRef}>
-          <SectionCard title="Penglowy's brief" subtitle="Written from your own numbers">
-            {briefBusy ? (
-              <p className="flex items-center gap-2 py-6 text-sm text-muted-foreground">
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Reading your month…
-              </p>
-            ) : brief ? (
-              <div className="space-y-3">
-                <p className="flex items-center gap-1.5 font-display text-lg font-bold">
-                  <Sparkles className="h-4 w-4" aria-hidden="true" /> {brief.headline}
-                </p>
-                <ul className="space-y-2">
-                  {(brief.insights || []).map((item, index) => (
-                    <li key={index} className="rounded-2xl bg-secondary/50 p-3 text-sm">
-                      <p className="font-bold">{item.title}</p>
-                      <p className="mt-0.5 text-muted-foreground">{item.body}</p>
-                    </li>
-                  ))}
-                </ul>
-                {brief.next_step && (
-                  <p className="rounded-2xl bg-brand-butter/70 p-3 text-sm font-semibold">Next step: {brief.next_step}</p>
-                )}
-              </div>
-            ) : (
-              <p className="py-6 text-sm text-muted-foreground">The brief will appear once there is a little more to read.</p>
-            )}
-          </SectionCard>
-
+        <div>
           <Link
             to="/weekly"
             className="flex min-h-12 items-center justify-center gap-1.5 rounded-full border border-border bg-card text-sm font-bold shadow-sm transition-colors hover:bg-muted"
