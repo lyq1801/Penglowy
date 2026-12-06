@@ -82,28 +82,30 @@ export function HeadWear({ id, uidSuffix = "" }) {
   }
 
   if (id === "hat") {
+    // Covers the whole head: wide brim from side to side (x 88..320), dome
+    // over the crown, brim edge resting just above the eyes (y 98).
     return (
       <g>
         <ClayDefs uid={uid} from="#FFE9C9" to="#F4C98F" />
-        <ellipse cx="204" cy="70" rx="118" ry="26" fill={CLAY.shadow} opacity="0.18" />
-        {/* dome */}
+        <ellipse cx="204" cy="92" rx="124" ry="24" fill={CLAY.shadow} opacity="0.18" />
+        {/* dome — from the brim up over the crown */}
         <path
-          d="M112 74 C 112 34, 152 14, 204 14 C 256 14, 296 34, 296 74 C 250 60, 158 60, 112 74 Z"
+          d="M96 76 C 96 30, 142 4, 204 4 C 266 4, 312 30, 312 76 C 260 58, 148 58, 96 76 Z"
           fill={`url(#clay-${uid})`}
           stroke="#E3B57F"
           strokeWidth="3"
         />
-        {/* rolled brim */}
+        {/* rolled brim wrapping the whole head */}
         <path
-          d="M104 74 C 104 60, 140 52, 204 52 C 268 52, 304 60, 304 74 C 304 88, 268 94, 204 94 C 140 94, 104 88, 104 74 Z"
+          d="M88 78 C 88 60, 134 50, 204 50 C 274 50, 320 60, 320 78 C 320 92, 274 98, 204 98 C 134 98, 88 92, 88 78 Z"
           fill="#FFF3DD"
           stroke="#E3B57F"
           strokeWidth="3"
         />
-        <ellipse cx="150" cy="36" rx="26" ry="12" fill="#FFFFFF" opacity="0.5" />
-        {/* pompom */}
-        <circle cx="204" cy="14" r="17" fill="#FFF7EA" stroke="#E3B57F" strokeWidth="3" />
-        <ellipse cx="198" cy="9" rx="6" ry="4" fill="#FFFFFF" opacity="0.7" />
+        <ellipse cx="140" cy="34" rx="28" ry="13" fill="#FFFFFF" opacity="0.5" />
+        {/* pompom on top */}
+        <circle cx="204" cy="4" r="17" fill="#FFF7EA" stroke="#E3B57F" strokeWidth="3" />
+        <ellipse cx="198" cy="-1" rx="6" ry="4" fill="#FFFFFF" opacity="0.7" />
       </g>
     );
   }
