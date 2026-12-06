@@ -62,11 +62,22 @@ export function RunningPenguin() {
       s.targetY = window.innerHeight * (0.45 + Math.random() * 0.5);
     };
 
+    const pickSleepSpot = () => {
+      // Naps happen near the bottom of the page, like she wandered off to a
+      // cozy corner before dozing off.
+      const margin = 110;
+      s.targetX = margin + Math.random() * Math.max(1, window.innerWidth - margin * 2);
+      s.targetY = window.innerHeight - 70;
+    };
+
     const nextMode = () => {
       const now = performance.now();
       if (Math.random() < 0.3) {
-        s.mode = REST;
-        s.modeUntil = now + 1200 + Math.random() * 2200;
+        // Walk to a bottom-edge spot first, then doze off there on arrival.
+        s.mode = WANDER;
+        pickSleepSpot();
+        s.sleepPending = true;
+        s.modeUntil = now + 6000;
       } else {
         s.mode = WANDER;
         s.modeUntil = now + 2600 + Math.random() * 3800;
@@ -84,9 +95,16 @@ export function RunningPenguin() {
       // Mode bookkeeping — chasing lasts a while, then settles on its own.
       if (s.mode !== CHASE && now > s.modeUntil) nextMode();
       if (s.mode === WANDER && Math.hypot(s.targetX - s.x, s.targetY - s.y) < 26) {
-        if (Math.random() < 0.35) {
+        if (s.sleepPending) {
+          // Arrived at the cozy bottom spot: doze off here.
+          s.sleepPending = false;
           s.mode = REST;
-          s.modeUntil = now + 900 + Math.random() * 1600;
+          s.modeUntil = now + 1400 + Math.random() * 2200;
+        } else if (Math.random() < 0.35) {
+          pickSleepSpot();
+          s.sleepPending = true;
+          s.mode = WANDER;
+          s.modeUntil = now + 6000;
         } else {
           pickWanderTarget();
         }
