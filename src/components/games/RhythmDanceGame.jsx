@@ -3,9 +3,9 @@ import { Music } from "lucide-react";
 import { RhythmRound } from "@/components/games/RhythmRound";
 
 const DIFFICULTIES = [
-  { id: "easy", label: "Easy", blurb: "Slow notes, room to breathe", beat: 780, travel: 210, notes: 32, doubles: 0.05 },
-  { id: "normal", label: "Normal", blurb: "Steady beat, a few pairs", beat: 580, travel: 190, notes: 42, doubles: 0.16 },
-  { id: "hard", label: "Hard", blurb: "Quick notes, lots of pairs", beat: 420, travel: 165, notes: 56, doubles: 0.3 },
+  { id: "easy", label: "Easy", blurb: "Slow notes, room to breathe", beat: 980, travel: 520, notes: 26, doubles: 0.05 },
+  { id: "normal", label: "Normal", blurb: "Steady beat, a few pairs", beat: 760, travel: 460, notes: 34, doubles: 0.16 },
+  { id: "hard", label: "Hard", blurb: "Quick notes, lots of pairs", beat: 560, travel: 380, notes: 44, doubles: 0.3 },
 ];
 
 // Note travel is a CSS animation length in px, matched to the 260px board.

@@ -64,7 +64,11 @@ export const startGame = createServerFn({ method: "POST" })
   .middleware([requireUser])
   .validator(z.object({ game: z.enum(GAME_IDS) }))
   .handler(async ({ data, context }) => {
-    const service = context.getBase44().asServiceRole;
+    // The session is created as the visitor, so the platform stamps the real
+    // user as created_by_id (asServiceRole would stamp the service identity,
+    // which the ownership check in finishGame would then always reject).
+    const visitor = context.getBase44();
+    const service = visitor.asServiceRole;
     const dateKey = todayKey();
     const played = rows(
       await service.entities.GameSession.filter({
@@ -78,7 +82,7 @@ export const startGame = createServerFn({ method: "POST" })
       return { limited: true, playsLeft: 0, maxPlays: MAX_PLAYS_PER_DAY, sessionId: null };
     }
 
-    const session = await service.entities.GameSession.create({
+    const session = await visitor.entities.GameSession.create({
       game: data.game,
       status: "pending",
       date_key: dateKey,
@@ -86,7 +90,6 @@ export const startGame = createServerFn({ method: "POST" })
       coins: 0,
       xp: 0,
       bond: 0,
-      created_by_id: context.user.id,
     });
 
     return {

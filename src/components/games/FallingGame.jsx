@@ -6,8 +6,8 @@ import { Penguin } from "@/components/Penguin";
 // boots cost one.
 const CONFIG = {
   duration: 30,
-  spawnEvery: 620,
-  speed: [44, 68],
+  spawnEvery: 900,
+  speed: [24, 40],
   pool: [
     { emoji: "🐟", points: 1, weight: 78 },
     { emoji: "🥾", points: 0, weight: 22 },

@@ -201,12 +201,15 @@ export const claimDailyReward = createServerFn({ method: "POST" })
     const milestone = DAILY_MILESTONES[streak] ? streak : 0;
     const longest = Math.max(profile.longest_login_streak || 0, streak);
 
-    await service.entities.LoginReward.create({
+    // Created as the visitor so the platform stamps the real user as
+    // created_by_id; asServiceRole would stamp the service identity and the
+    // per-user daily check above would never match.
+    const visitor = context.getBase44();
+    await visitor.entities.LoginReward.create({
       date_key: today,
       streak,
       coins,
       milestone,
-      created_by_id: context.user.id,
     });
     await service.entities.Profile.update(profile.id, {
       coins: (profile.coins || 0) + coins,

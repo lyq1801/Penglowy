@@ -57,11 +57,11 @@ export function PenguinCafeGame({ outfit = [], variant = "classic", stage = "bab
       setStatus("Watch Pip read out the order");
       stopTimers();
 
-      let at = 550;
+      let at = 800;
       next.forEach((_, index) => {
         timers.current.push(setTimeout(() => setLitIndex(index), at));
-        timers.current.push(setTimeout(() => setLitIndex(-1), at + 420));
-        at += 560;
+        timers.current.push(setTimeout(() => setLitIndex(-1), at + 620));
+        at += 820;
       });
       timers.current.push(
         setTimeout(() => {
