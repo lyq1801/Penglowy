@@ -28,11 +28,28 @@ export function Penguin({
   viewBox = "0 0 409 387",
 }) {
   const has = (id) => (outfit || []).includes(id);
+  // The three companions differ by scarf colour. The artwork's own scarf is
+  // lavender, so mint and lilac variants tint it with a soft colour wash.
+  const SCARF_TINT = {
+    classic: null,
+    mint: "#9FD3A4",
+    lavender: "#A88FDA",
+  };
+  const scarfTint = SCARF_TINT[variant] || null;
 
   return (
     <svg viewBox={viewBox} className={className} role="img" aria-label={title} xmlns="http://www.w3.org/2000/svg">
       <title>{title}</title>
       <image href={ART} x="0" y="0" width={W} height={H} preserveAspectRatio="xMidYMid meet" />
+
+      {scarfTint && (
+        // The artwork's scarf sits roughly between y 168 and y 218; a soft
+        // blob tinted with the variant colour brings it out without touching
+        // the rest of the penguin.
+        <g style={{ mixBlendMode: "multiply" }} opacity="0.85">
+          <path d="M118 168q86 34 172 0l6 44q-92 34-184 0z" fill={scarfTint} />
+        </g>
+      )}
 
       {has("glasses") && (
         <g>
