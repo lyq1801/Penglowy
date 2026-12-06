@@ -147,7 +147,9 @@ function ShopPage() {
             </section>
           )}
 
-          {outfitGroups().map((group) => (
+          {outfitGroups()
+            .filter((group) => group.name !== "Clothing")
+            .map((group) => (
             <section key={group.name} className="mt-5">
               <h2 className="mb-2 font-display text-lg font-bold">{group.name}</h2>
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
