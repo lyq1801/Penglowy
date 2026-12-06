@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Gamepad2, HandHeart, Heart, Store } from "lucide-react";
+import { Check, Gamepad2, HandHeart, Heart, Store } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Penguin } from "@/components/Penguin";
