@@ -1,36 +1,104 @@
-// Layered SVG clothing and accessories drawn on the original Penglowy mascot.
-// Coordinates match the mascot's viewBox (200 x 212): the eyes sit at y 62
-// (cx 85 and 115), the head is the wide upper part of the body, and the belly
-// runs from y 72 to 184. Glasses therefore cover the eyes, bows sit on the left
-// of the head and clothing wraps the body without floating.
+// Clay-style accessories drawn over the clay penguin render (viewBox 409x387).
+// Everything uses the same recipe as the artwork: soft rounded silhouettes, a
+// light source from the top-left (highlight top-left, shade bottom-right),
+// gentle gradients and slightly darker rims — so items read as moulded clay
+// instead of flat stickers.
+//
+// Key landmarks of the artwork (409x387):
+//   head top     y ≈ 28
+//   eyes         (148, 100) and (256, 100)
+//   beak         (202, 118)
+//   cheeks       (108, 128) and (296, 128)
+//   head sides   x ≈ 96 and x ≈ 312 at y ≈ 100
+//   scarf        y ≈ 168..218
+//   belly        below y ≈ 220
 
-const BOWS = {
-  bow: { wing: "#FF9DB1", fold: "#FF8AA2", knot: "#F77894" },
-  bow_lavender: { wing: "#CDB8F2", fold: "#BFA6EC", knot: "#A98FE0" },
-  bow_yellow: { wing: "#FFE49B", fold: "#FFD977", knot: "#F3C55B" },
+const CLAY = {
+  // soft drop shadow shared by every item so it sits ON the penguin
+  shadow: "rgba(61,52,75,0.25)",
 };
 
-export function HeadWear({ id }) {
-  const bow = BOWS[id];
-  if (bow) {
-    return (
-      <g>
-        <ellipse cx="47" cy="54" rx="13" ry="9" fill={bow.wing} transform="rotate(-18 47 54)" />
-        <ellipse cx="75" cy="44" rx="13" ry="9" fill={bow.fold} transform="rotate(14 75 44)" />
-        <circle cx="61" cy="49" r="6" fill={bow.knot} />
-        <circle cx="61" cy="49" r="2" fill="#FFFFFF" opacity="0.45" />
-      </g>
-    );
+const rim = (tone) => tone; // rims use a darker variant of each fill
+
+function ClayDefs({ uid, from, to }) {
+  return (
+    <defs>
+      <linearGradient id={`clay-${uid}`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor={from} />
+        <stop offset="100%" stopColor={to} />
+      </linearGradient>
+    </defs>
+  );
+}
+
+/* ---------------------------------- bows ---------------------------------- */
+
+function ClayBow({ from, to, knot, uid }) {
+  return (
+    <g>
+      <ClayDefs uid={uid} from={from} to={to} />
+      {/* shadow under the knot */}
+      <ellipse cx="100" cy="98" rx="30" ry="10" fill={CLAY.shadow} opacity="0.18" />
+      {/* left wing — rounded clay loop */}
+      <path
+        d="M96 80 C 62 58, 34 66, 40 92 C 44 110, 72 110, 96 92 C 100 89, 100 84, 96 80 Z"
+        fill={`url(#clay-${uid})`}
+        stroke={to}
+        strokeWidth="2.5"
+      />
+      {/* right wing */}
+      <path
+        d="M96 80 C 66 60, 52 84, 70 100 C 84 112, 100 98, 100 88 Z"
+        fill={`url(#clay-${uid})`}
+        stroke={to}
+        strokeWidth="2"
+        opacity="0.92"
+      />
+      {/* centre knot — chunky clay ball */}
+      <circle cx="97" cy="84" r="15" fill={knot} stroke={to} strokeWidth="2.5" />
+      <ellipse cx="92" cy="78" rx="6" ry="4.5" fill="#FFFFFF" opacity="0.55" />
+      <ellipse cx="103" cy="91" rx="7" ry="4" fill={to} opacity="0.35" />
+    </g>
+  );
+}
+
+/* -------------------------------- headwear -------------------------------- */
+
+export function HeadWear({ id, uidSuffix = "" }) {
+  const uid = `${id}${uidSuffix}`;
+
+  if (id === "bow" || id === "bow_lavender" || id === "bow_yellow") {
+    const tones = {
+      bow: { from: "#FFA9B6", to: "#E86C7E", knot: "#F795A5" },
+      bow_lavender: { from: "#D5BFF5", to: "#A88FDA", knot: "#C3A8EC" },
+      bow_yellow: { from: "#FFE9A8", to: "#EDC25E", knot: "#F6D87E" },
+    }[id];
+    return <ClayBow {...tones} uid={uid} />;
   }
 
   if (id === "hat") {
     return (
       <g>
-        <ellipse cx="100" cy="44" rx="41" ry="9" fill="#F7D9B6" />
-        <path d="M67 44 C67 20 80 8 100 8 C120 8 133 20 133 44 Z" fill="#FFF0D9" />
-        <path d="M68 39 C80 45 120 45 132 39" stroke="#FFB7B2" strokeWidth="7" fill="none" strokeLinecap="round" />
-        <circle cx="118" cy="22" r="4" fill="#FFD36E" />
-        <circle cx="126" cy="30" r="3" fill="#E2F0CB" />
+        <ClayDefs uid={uid} from="#FFE9C9" to="#F4C98F" />
+        <ellipse cx="204" cy="70" rx="118" ry="26" fill={CLAY.shadow} opacity="0.18" />
+        {/* dome */}
+        <path
+          d="M112 74 C 112 34, 152 14, 204 14 C 256 14, 296 34, 296 74 C 250 60, 158 60, 112 74 Z"
+          fill={`url(#clay-${uid})`}
+          stroke="#E3B57F"
+          strokeWidth="3"
+        />
+        {/* rolled brim */}
+        <path
+          d="M104 74 C 104 60, 140 52, 204 52 C 268 52, 304 60, 304 74 C 304 88, 268 94, 204 94 C 140 94, 104 88, 104 74 Z"
+          fill="#FFF3DD"
+          stroke="#E3B57F"
+          strokeWidth="3"
+        />
+        <ellipse cx="150" cy="36" rx="26" ry="12" fill="#FFFFFF" opacity="0.5" />
+        {/* pompom */}
+        <circle cx="204" cy="14" r="17" fill="#FFF7EA" stroke="#E3B57F" strokeWidth="3" />
+        <ellipse cx="198" cy="9" rx="6" ry="4" fill="#FFFFFF" opacity="0.7" />
       </g>
     );
   }
@@ -38,16 +106,43 @@ export function HeadWear({ id }) {
   if (id === "flower") {
     return (
       <g>
-        {[0, 72, 144, 216, 288].map((deg) => (
-          <circle
-            key={deg}
-            cx={57 + 8 * Math.cos((deg * Math.PI) / 180)}
-            cy={50 + 8 * Math.sin((deg * Math.PI) / 180)}
-            r="5"
-            fill="#FFFFFF"
-          />
-        ))}
-        <circle cx="57" cy="50" r="4.5" fill="#FFD36E" />
+        {/* petals with clay shading */}
+        {[0, 60, 120, 180, 240, 300].map((deg) => {
+          const rad = (deg * Math.PI) / 180;
+          const px = 296 + Math.cos(rad) * 26;
+          const py = 66 + Math.sin(rad) * 26;
+          return (
+            <ellipse
+              key={deg}
+              cx={px}
+              cy={py}
+              rx="17"
+              ry="13"
+              transform={`rotate(${deg} ${px} ${py})`}
+              fill="#FFFFFF"
+              stroke="#E8DCD6"
+              strokeWidth="2.5"
+            />
+          );
+        })}
+        {([0, 180].map((deg) => {
+          const rad = (deg * Math.PI) / 180;
+          return (
+            <ellipse
+              key={deg}
+              cx={296 + Math.cos(rad) * 26}
+              cy={66 + Math.sin(rad) * 26}
+              rx="8"
+              ry="5"
+              transform={`rotate(${deg} 296 66)`}
+              fill="#FFFFFF"
+              opacity="0.7"
+            />
+          );
+        }))}
+        {/* golden centre, domed */}
+        <circle cx="296" cy="66" r="14" fill="#FFD36E" stroke="#E9B94F" strokeWidth="2.5" />
+        <ellipse cx="292" cy="61" rx="5.5" ry="3.5" fill="#FFF3C4" opacity="0.9" />
       </g>
     );
   }
@@ -55,10 +150,20 @@ export function HeadWear({ id }) {
   if (id === "party_hat") {
     return (
       <g>
-        <path d="M100 4 L124 44 L76 44 Z" fill="#FFB7B2" />
-        <path d="M88 30 L112 30" stroke="#FFF3C4" strokeWidth="4" />
-        <path d="M83 40 L117 40" stroke="#FFF3C4" strokeWidth="4" />
-        <circle cx="100" cy="4" r="6" fill="#FFF3C4" />
+        <ClayDefs uid={uid} from="#D9C4F7" to="#A88FDA" />
+        {/* soft cone with curved sides, leaning like clay */}
+        <path
+          d="M186 96 C 176 60, 188 24, 214 8 C 232 30, 244 68, 236 96 C 220 104, 200 104, 186 96 Z"
+          fill={`url(#clay-${uid})`}
+          stroke="#9779C9"
+          strokeWidth="3"
+        />
+        {/* frosting stripes */}
+        <path d="M188 72 C 204 80, 222 80, 234 70" stroke="#FCFCFC" strokeWidth="9" strokeLinecap="round" opacity="0.75" fill="none" />
+        <path d="M192 46 C 204 54, 218 52, 228 44" stroke="#FCFCFC" strokeWidth="8" strokeLinecap="round" opacity="0.75" fill="none" />
+        {/* ball on top */}
+        <circle cx="216" cy="10" r="14" fill="#FFB7C1" stroke="#E899A8" strokeWidth="3" />
+        <ellipse cx="211" cy="5" rx="5" ry="3.5" fill="#FFFFFF" opacity="0.7" />
       </g>
     );
   }
@@ -66,16 +171,26 @@ export function HeadWear({ id }) {
   if (id === "crown") {
     return (
       <g>
+        <ClayDefs uid={uid} from="#FFE9A8" to="#EDC25E" />
+        {/* chunky clay crown with rounded points */}
         <path
-          d="M70 42 L78 18 L88 34 L100 12 L112 34 L122 18 L130 42 Z"
-          fill="#FFD36E"
-          stroke="#E9B94F"
-          strokeWidth="2"
+          d="M140 84 C 134 60, 142 36, 152 30 C 164 40, 174 52, 180 62 C 190 44, 198 26, 204 22 C 210 26, 218 44, 228 62 C 234 52, 244 40, 256 30 C 266 36, 274 60, 268 84 C 268 96, 140 96, 140 84 Z"
+          fill={`url(#clay-${uid})`}
+          stroke="#D9A93F"
+          strokeWidth="3"
           strokeLinejoin="round"
         />
-        <circle cx="100" cy="26" r="3.5" fill="#FF8FA3" />
-        <circle cx="78" cy="22" r="2.5" fill="#E2F0CB" />
-        <circle cx="122" cy="22" r="2.5" fill="#E2F0CB" />
+        {/* band */}
+        <path
+          d="M136 84 C 136 98, 272 98, 272 84 C 272 92, 136 106, 136 84 Z"
+          fill="#F6D87E"
+          stroke="#D9A93F"
+          strokeWidth="2.5"
+        />
+        <ellipse cx="164" cy="46" rx="7" ry="5" fill="#FFF3C4" opacity="0.85" />
+        {/* jewel */}
+        <circle cx="204" cy="62" r="9" fill="#FF8FA3" stroke="#E86C7E" strokeWidth="2.5" />
+        <ellipse cx="201" cy="59" rx="3" ry="2" fill="#FFFFFF" opacity="0.8" />
       </g>
     );
   }
@@ -83,9 +198,27 @@ export function HeadWear({ id }) {
   if (id === "headphones") {
     return (
       <g>
-        <path d="M52 58 A48 46 0 0 1 148 58" stroke="#7C6A93" strokeWidth="8" fill="none" strokeLinecap="round" />
-        <rect x="42" y="56" width="17" height="28" rx="8" fill="#7C6A93" />
-        <rect x="141" y="56" width="17" height="28" rx="8" fill="#7C6A93" />
+        <ClayDefs uid={uid} from="#8F7BAE" to="#6A5588" />
+        {/* headband hugs the head */}
+        <path
+          d="M92 118 C 92 42, 156 18, 204 18 C 252 18, 316 42, 316 118"
+          fill="none"
+          stroke="#6A5588"
+          strokeWidth="26"
+          strokeLinecap="round"
+        />
+        <path
+          d="M92 118 C 92 42, 156 18, 204 18 C 252 18, 316 42, 316 118"
+          fill="none"
+          stroke="#8F7BAE"
+          strokeWidth="16"
+          strokeLinecap="round"
+        />
+        {/* ear cups */}
+        <rect x="66" y="104" width="46" height="66" rx="22" fill={`url(#clay-${uid})`} stroke="#59477A" strokeWidth="3" />
+        <rect x="296" y="104" width="46" height="66" rx="22" fill={`url(#clay-${uid})`} stroke="#59477A" strokeWidth="3" />
+        <ellipse cx="82" cy="122" rx="10" ry="6" fill="#FFFFFF" opacity="0.35" />
+        <ellipse cx="312" cy="122" rx="10" ry="6" fill="#FFFFFF" opacity="0.35" />
       </g>
     );
   }
@@ -93,48 +226,52 @@ export function HeadWear({ id }) {
   return null;
 }
 
-const FRAMES = {
-  glasses: { stroke: "#3D344B", width: 4, fill: "#FFFFFF", fillOpacity: 0.35 },
-  glasses_pink: { wing: "#F58BA7" },
-  glasses_lavender: { wing: "#B49BE8" },
-};
+/* -------------------------------- eyewear --------------------------------- */
 
-export function EyeWear({ id }) {
-  const frame = FRAMES[id];
-  if (frame && !frame.wing) {
-    return (
-      <g fill="none" stroke={frame.stroke || "#3D344B"} strokeWidth="4" strokeLinecap="round">
-        <circle cx="85" cy="62" r="15" fill="#FFFFFF" fillOpacity={frame.fillOpacity} />
-        <circle cx="115" cy="62" r="15" fill="#FFFFFF" fillOpacity={frame.fillOpacity} />
-        <path d="M100 62 h0" />
-        <path d="M70 59 L60 55" />
-        <path d="M130 59 L140 55" />
-      </g>
-    );
-  }
+function ClayGlasses({ uid, frame, frameDark, lensTint }) {
+  return (
+    <g>
+      <ClayDefs uid={uid} from={frame} to={frameDark} />
+      {/* temple arms reaching the head sides */}
+      <path d="M116 96 L 74 106" stroke={frameDark} strokeWidth="10" strokeLinecap="round" />
+      <path d="M292 96 L 334 106" stroke={frameDark} strokeWidth="10" strokeLinecap="round" />
+      {/* chunky clay rims */}
+      <circle cx="148" cy="102" r="36" fill="none" stroke={frameDark} strokeWidth="13" />
+      <circle cx="148" cy="102" r="36" fill="none" stroke={frame} strokeWidth="7" />
+      <circle cx="256" cy="102" r="36" fill="none" stroke={frameDark} strokeWidth="13" />
+      <circle cx="256" cy="102" r="36" fill="none" stroke={frame} strokeWidth="7" />
+      {/* lens glass with a soft tint */}
+      <circle cx="148" cy="102" r="29" fill={lensTint} opacity="0.35" />
+      <circle cx="256" cy="102" r="29" fill={lensTint} opacity="0.35" />
+      {/* glass shine */}
+      <ellipse cx="136" cy="88" rx="10" ry="6" transform="rotate(-24 136 88)" fill="#FFFFFF" opacity="0.6" />
+      <ellipse cx="244" cy="88" rx="10" ry="6" transform="rotate(-24 244 88)" fill="#FFFFFF" opacity="0.6" />
+      {/* chunky bridge */}
+      <path d="M182 96 Q 202 86, 222 96" fill="none" stroke={frameDark} strokeWidth="11" strokeLinecap="round" />
+    </g>
+  );
+}
 
-  if (frame && frame.wing) {
-    return (
-      <g>
-        <circle cx="85" cy="62" r="15" fill="#FFFFFF" fillOpacity="0.4" stroke={frame.wing} strokeWidth="4" />
-        <circle cx="115" cy="62" r="15" fill="#FFFFFF" fillOpacity="0.4" stroke={frame.wing} strokeWidth="4" />
-        <path d="M100 62 h0" stroke={frame.wing} strokeWidth="4" strokeLinecap="round" />
-        <path d="M70 59 L60 55" stroke={frame.wing} strokeWidth="4" strokeLinecap="round" />
-        <path d="M130 59 L140 55" stroke={frame.wing} strokeWidth="4" strokeLinecap="round" />
-        <circle cx="79" cy="56" r="2.4" fill="#FFFFFF" opacity="0.8" />
-        <circle cx="109" cy="56" r="2.4" fill="#FFFFFF" opacity="0.8" />
-      </g>
-    );
-  }
+export function EyeWear({ id, uidSuffix = "" }) {
+  const uid = `${id}${uidSuffix}`;
+
+  if (id === "glasses") return <ClayGlasses uid={uid} frame="#5A6470" frameDark="#3E4550" lensTint="#DCE9F5" />;
+  if (id === "glasses_pink") return <ClayGlasses uid={uid} frame="#F492AC" frameDark="#D96E8E" lensTint="#FFE1EA" />;
+  if (id === "glasses_lavender") return <ClayGlasses uid={uid} frame="#B49BE8" frameDark="#8F74C4" lensTint="#EDE4FB" />;
 
   if (id === "sunglasses") {
     return (
       <g>
-        <rect x="69" y="49" width="31" height="26" rx="10" fill="#2B2633" />
-        <rect x="100" y="49" width="31" height="26" rx="10" fill="#2B2633" />
-        <rect x="98" y="57" width="4" height="7" rx="2" fill="#2B2633" />
-        <circle cx="78" cy="57" r="3" fill="#FFFFFF" opacity="0.45" />
-        <circle cx="109" cy="57" r="3" fill="#FFFFFF" opacity="0.45" />
+        <ClayDefs uid={uid} from="#4A4250" to="#2B2530" />
+        <path d="M116 94 L 74 104" stroke="#2B2530" strokeWidth="11" strokeLinecap="round" />
+        <path d="M292 94 L 334 104" stroke="#2B2530" strokeWidth="11" strokeLinecap="round" />
+        {/* chunky rounded lenses */}
+        <ellipse cx="148" cy="102" rx="40" ry="34" fill={`url(#clay-${uid})`} stroke="#1F1A24" strokeWidth="5" />
+        <ellipse cx="256" cy="102" rx="40" ry="34" fill={`url(#clay-${uid})`} stroke="#1F1A24" strokeWidth="5" />
+        {/* glossy reflections */}
+        <ellipse cx="134" cy="88" rx="12" ry="7" transform="rotate(-24 134 88)" fill="#FFFFFF" opacity="0.4" />
+        <ellipse cx="242" cy="88" rx="12" ry="7" transform="rotate(-24 242 88)" fill="#FFFFFF" opacity="0.4" />
+        <path d="M186 98 Q 202 90, 218 98" fill="none" stroke="#2B2530" strokeWidth="10" strokeLinecap="round" />
       </g>
     );
   }
@@ -142,13 +279,14 @@ export function EyeWear({ id }) {
   if (id === "sunglasses_pink") {
     return (
       <g>
-        <rect x="69" y="49" width="31" height="26" rx="10" fill="#E27C99" />
-        <rect x="100" y="49" width="31" height="26" rx="10" fill="#E27C99" />
-        <rect x="69" y="49" width="31" height="26" rx="10" fill="none" stroke="#C96280" strokeWidth="2" />
-        <rect x="100" y="49" width="31" height="26" rx="10" fill="none" stroke="#C96280" strokeWidth="2" />
-        <rect x="98" y="57" width="4" height="7" rx="2" fill="#C96280" />
-        <circle cx="78" cy="57" r="3" fill="#FFFFFF" opacity="0.6" />
-        <circle cx="109" cy="57" r="3" fill="#FFFFFF" opacity="0.6" />
+        <ClayDefs uid={uid} from="#F2A0B8" to="#D96E8E" />
+        <path d="M116 94 L 74 104" stroke="#C96280" strokeWidth="11" strokeLinecap="round" />
+        <path d="M292 94 L 334 104" stroke="#C96280" strokeWidth="11" strokeLinecap="round" />
+        <ellipse cx="148" cy="102" rx="40" ry="34" fill={`url(#clay-${uid})`} stroke="#C96280" strokeWidth="5" />
+        <ellipse cx="256" cy="102" rx="40" ry="34" fill={`url(#clay-${uid})`} stroke="#C96280" strokeWidth="5" />
+        <ellipse cx="134" cy="88" rx="12" ry="7" transform="rotate(-24 134 88)" fill="#FFFFFF" opacity="0.55" />
+        <ellipse cx="242" cy="88" rx="12" ry="7" transform="rotate(-24 242 88)" fill="#FFFFFF" opacity="0.55" />
+        <path d="M186 98 Q 202 90, 218 98" fill="none" stroke="#C96280" strokeWidth="10" strokeLinecap="round" />
       </g>
     );
   }
@@ -156,52 +294,57 @@ export function EyeWear({ id }) {
   return null;
 }
 
-function Shirt({ fill, trim, button }) {
+/* ------------------------------ body clothing ----------------------------- */
+
+function ClayShirt({ uid, from, to, trim, buttons }) {
   return (
     <g>
+      <ClayDefs uid={uid} from={from} to={to} />
+      {/* cosy clay sweater wrapping the belly */}
       <path
-        d="M100 94 C130 94 150 112 150 140 C150 168 132 188 100 188 C68 188 50 168 50 140 C50 112 70 94 100 94 Z"
-        fill={fill}
+        d="M112 208 C 118 196, 150 188, 204 188 C 258 188, 290 196, 296 208 C 302 244, 292 296, 204 296 C 116 296, 106 244, 112 208 Z"
+        fill={`url(#clay-${uid})`}
+        stroke={to}
+        strokeWidth="3"
       />
-      <path d="M84 96 C92 110 108 110 116 96" stroke={trim} strokeWidth="3.5" fill="none" strokeLinecap="round" />
-      <circle cx="100" cy="132" r="2.8" fill={button} />
-      <circle cx="100" cy="152" r="2.8" fill={button} />
-      <circle cx="100" cy="172" r="2.8" fill={button} />
+      {/* collar */}
+      <path d="M138 200 C 164 214, 244 214, 270 200" fill="none" stroke={trim} strokeWidth="12" strokeLinecap="round" />
+      {/* sleeve seams */}
+      <path d="M126 210 C 120 240, 122 268, 132 288" fill="none" stroke={to} strokeWidth="3" opacity="0.6" />
+      <path d="M282 210 C 288 240, 286 268, 276 288" fill="none" stroke={to} strokeWidth="3" opacity="0.6" />
+      {/* soft highlight */}
+      <ellipse cx="160" cy="222" rx="24" ry="12" fill="#FFFFFF" opacity="0.3" />
+      {/* shell buttons */}
+      <circle cx="204" cy="238" r="7" fill={buttons} stroke={to} strokeWidth="2" />
+      <circle cx="204" cy="262" r="7" fill={buttons} stroke={to} strokeWidth="2" />
     </g>
   );
 }
 
-export function BodyWear({ id }) {
-  if (id === "shirt_pink") return <Shirt fill="#FFC2D1" trim="#FFA8BF" button="#FF8FA9" />;
-  if (id === "shirt_lavender") return <Shirt fill="#D9CBF5" trim="#C0ACEC" button="#A98FE0" />;
+export function BodyWear({ id, uidSuffix = "" }) {
+  const uid = `${id}${uidSuffix}`;
 
-  if (id === "outfit_mint") {
-    return (
-      <g>
-        <path
-          d="M100 94 C130 94 148 112 148 140 C148 168 130 188 100 188 C70 188 52 168 52 140 C52 112 70 94 100 94 Z"
-          fill="#CBECD3"
-        />
-        <rect x="78" y="84" width="10" height="18" rx="5" fill="#A9DDB6" />
-        <rect x="112" y="84" width="10" height="18" rx="5" fill="#A9DDB6" />
-        <rect x="74" y="148" width="52" height="28" rx="13" fill="#B7E4C1" />
-        <circle cx="100" cy="118" r="2.6" fill="#7FC494" />
-        <circle cx="100" cy="134" r="2.6" fill="#7FC494" />
-      </g>
-    );
-  }
+  if (id === "shirt_pink") return <ClayShirt uid={uid} from="#FFD3DC" to="#F2A0B4" trim="#FFB9C8" buttons="#E86C7E" />;
+  if (id === "shirt_lavender") return <ClayShirt uid={uid} from="#E3D6FA" to="#B49BE8" trim="#C9B2EE" buttons="#9F7FD6" />;
+  if (id === "outfit_mint") return <ClayShirt uid={uid} from="#DDF2DF" to="#A9D3AE" trim="#BFDFC4" buttons="#7FC494" />;
 
   if (id === "dress") {
     return (
       <g>
+        <ClayDefs uid={uid} from="#FFDFE9" to="#F2A0B4" />
+        {/* swishy clay dress */}
         <path
-          d="M100 94 C122 94 136 108 136 126 L152 184 C130 194 70 194 48 184 L64 126 C64 108 78 94 100 94 Z"
-          fill="#FFD3E0"
+          d="M130 196 C 150 188, 258 188, 278 196 C 296 244, 312 296, 204 306 C 96 296, 112 244, 130 196 Z"
+          fill={`url(#clay-${uid})`}
+          stroke="#E86C7E"
+          strokeWidth="3"
         />
-        <path d="M64 128 C80 137 120 137 136 128" stroke="#FFB3C7" strokeWidth="4" fill="none" />
-        <circle cx="100" cy="128" r="5" fill="#FF9DB1" />
-        <path d="M96 128 C88 122 88 134 96 131 Z" fill="#FF9DB1" />
-        <path d="M104 128 C112 122 112 134 104 131 Z" fill="#FF9DB1" />
+        {/* sash */}
+        <path d="M136 228 C 168 240, 240 240, 272 228" fill="none" stroke="#FFB3C7" strokeWidth="14" strokeLinecap="round" />
+        {/* ribbon bow at the chest */}
+        <circle cx="204" cy="230" r="10" fill="#FF9DB1" stroke="#E86C7E" strokeWidth="2.5" />
+        <ellipse cx="200" cy="226" rx="4" ry="3" fill="#FFFFFF" opacity="0.6" />
+        <ellipse cx="176" cy="260" rx="20" ry="10" fill="#FFFFFF" opacity="0.25" />
       </g>
     );
   }
@@ -209,17 +352,30 @@ export function BodyWear({ id }) {
   if (id === "seasonal") {
     return (
       <g>
+        <ClayDefs uid={uid} from="#DBEAFB" to="#9FBCDF" />
+        {/* winter coat */}
         <path
-          d="M100 92 C132 92 152 112 152 142 C152 170 132 190 100 190 C68 190 48 170 48 142 C48 112 68 92 100 92 Z"
-          fill="#CFE3F7"
+          d="M112 206 C 118 194, 150 186, 204 186 C 258 186, 290 194, 296 206 C 304 246, 294 300, 204 302 C 114 300, 104 246, 112 206 Z"
+          fill={`url(#clay-${uid})`}
+          stroke="#8FADCF"
+          strokeWidth="3"
         />
-        <path d="M100 92 C112 100 112 118 100 124 C88 118 88 100 100 92 Z" fill="#EAF3FC" />
-        <path d="M100 124 L100 188" stroke="#B4CFEA" strokeWidth="3" />
-        <circle cx="112" cy="138" r="2.8" fill="#8FB4D8" />
-        <circle cx="112" cy="156" r="2.8" fill="#8FB4D8" />
-        <circle cx="112" cy="174" r="2.8" fill="#8FB4D8" />
-        <path d="M52 140 C60 146 66 150 70 156" stroke="#B4CFEA" strokeWidth="3" fill="none" />
-        <path d="M148 140 C140 146 134 150 130 156" stroke="#B4CFEA" strokeWidth="3" fill="none" />
+        {/* fluffy clay collar */}
+        <path
+          d="M130 202 C 150 190, 258 190, 278 202 C 272 216, 254 222, 204 222 C 154 222, 136 216, 130 202 Z"
+          fill="#FFF7EA"
+          stroke="#E3D3B8"
+          strokeWidth="3"
+        />
+        <ellipse cx="164" cy="204" rx="12" ry="7" fill="#FFFFFF" opacity="0.8" />
+        <ellipse cx="244" cy="204" rx="12" ry="7" fill="#FFFFFF" opacity="0.8" />
+        {/* centre seam + poms */}
+        <path d="M204 224 L 204 296" stroke="#9FBCDF" strokeWidth="4" />
+        <circle cx="218" cy="242" r="6" fill="#FFF7EA" stroke="#E3D3B8" strokeWidth="2" />
+        <circle cx="218" cy="268" r="6" fill="#FFF7EA" stroke="#E3D3B8" strokeWidth="2" />
+        {/* arm seams */}
+        <path d="M124 214 C 118 244, 120 272, 132 292" fill="none" stroke="#9FBCDF" strokeWidth="3" opacity="0.7" />
+        <path d="M284 214 C 290 244, 288 272, 276 292" fill="none" stroke="#9FBCDF" strokeWidth="3" opacity="0.7" />
       </g>
     );
   }

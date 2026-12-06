@@ -29,7 +29,7 @@ export function OutfitCard({ item, owned, wearing, coins, onTry, onBuy, onWear }
         <Penguin
           outfit={[item.id]}
           className="h-32 w-32"
-          viewBox={headShot ? "34 6 132 112" : "12 0 176 212"}
+          viewBox={headShot ? "66 4 276 140" : "10 0 389 387"}
           title={item.name}
         />
         {owned && (
