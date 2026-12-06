@@ -4,13 +4,13 @@ import { useFinance } from "@/lib/useFinance";
 import { outfitIds } from "@/lib/petItems";
 import { petStage } from "@/lib/petProgress";
 
-// The mascot wanders the page and, every so often, gets excited and chases
-// the mouse for a few seconds. It runs physically: velocity with friction,
-// a bobbing hop while moving, and it flips to face its direction of travel.
+// The mascot wanders the page calmly. She only chases the mouse when you tap
+// her — tap her again (a little pet) and she stops and waddles off. All
+// movement is gentle: slow top speed, soft acceleration, a small hop.
 //
 // Movement is driven by a requestAnimationFrame loop with steering force
-// towards the target, so the penguin accelerates, overshoots slightly and
-// skids to a stop — no teleporting, no stiff sticker glide.
+// towards the target, so the penguin glides, overshoots slightly and settles
+// — no teleporting, no stiff sticker slide.
 
 const WANDER = "wander";
 const CHASE = "chase";
@@ -37,10 +37,10 @@ export function RunningPenguin() {
     targetX: 120,
     targetY: 300,
     mouse: { x: -999, y: -999 },
-    freshMouse: false,
+    petted: 0,
     lastFrame: 0,
   });
-  const [tick, setTick] = useState(0);
+  const [, setTick] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
@@ -52,7 +52,6 @@ export function RunningPenguin() {
     const onMove = (event) => {
       s.mouse.x = event.clientX;
       s.mouse.y = event.clientY;
-      s.freshMouse = true;
     };
 
     const pickWanderTarget = () => {
@@ -65,17 +64,12 @@ export function RunningPenguin() {
 
     const nextMode = () => {
       const now = performance.now();
-      // After every wander stretch there is a chance of a mouse chase, if the
-      // mouse is actually on the page. Otherwise stroll again, or take a nap.
-      if (s.freshMouse && Math.random() < 0.65) {
-        s.mode = CHASE;
-        s.modeUntil = now + 2400 + Math.random() * 2600;
-      } else if (Math.random() < 0.3) {
+      if (Math.random() < 0.3) {
         s.mode = REST;
         s.modeUntil = now + 1200 + Math.random() * 2200;
       } else {
         s.mode = WANDER;
-        s.modeUntil = now + 2200 + Math.random() * 3200;
+        s.modeUntil = now + 2600 + Math.random() * 3800;
         pickWanderTarget();
       }
     };
@@ -87,9 +81,8 @@ export function RunningPenguin() {
       const dt = Math.min(0.05, (now - (s.lastFrame || now)) / 1000);
       s.lastFrame = now;
 
-      // Mode bookkeeping
-      if (now > s.modeUntil) nextMode();
-      if (s.mode === CHASE && !(s.mouse.x > -500)) s.mode = WANDER;
+      // Mode bookkeeping — chasing lasts a while, then settles on its own.
+      if (s.mode !== CHASE && now > s.modeUntil) nextMode();
       if (s.mode === WANDER && Math.hypot(s.targetX - s.x, s.targetY - s.y) < 26) {
         if (Math.random() < 0.35) {
           s.mode = REST;
@@ -100,21 +93,23 @@ export function RunningPenguin() {
       }
 
       // Steering: accelerate towards the target, capped speed, friction.
-      const tx = s.mode === CHASE ? s.mouse.x : s.targetX;
-      const ty = s.mode === CHASE ? Math.max(80, s.mouse.y) : s.targetY;
+      const chasing = s.mode === CHASE;
+      const tx = chasing ? s.mouse.x : s.targetX;
+      const ty = chasing ? Math.max(80, s.mouse.y) : s.targetY;
       const dx = tx - s.x;
       const dy = ty - s.y;
       const dist = Math.hypot(dx, dy) || 1;
 
-      const maxSpeed = s.mode === CHASE ? 340 : 120;
-      const desiredVx = (dx / dist) * maxSpeed * Math.min(1, dist / 120);
-      const desiredVy = (dy / dist) * maxSpeed * Math.min(1, dist / 120);
-      const accel = s.mode === CHASE ? 900 : 320;
+      // Calm speeds: a stroll when wandering, a cheerful trot when invited.
+      const maxSpeed = chasing ? 110 : 60;
+      const desiredVx = (dx / dist) * maxSpeed * Math.min(1, dist / 140);
+      const desiredVy = (dy / dist) * maxSpeed * Math.min(1, dist / 140);
+      const accel = chasing ? 260 : 180;
       s.vx += (desiredVx - s.vx) * Math.min(1, accel * dt * 0.01);
       s.vy += (desiredVy - s.vy) * Math.min(1, accel * dt * 0.01);
-      // Friction so it skids rather than stops dead.
-      s.vx *= Math.pow(0.6, dt);
-      s.vy *= Math.pow(0.6, dt);
+      // Friction so she glides rather than stops dead.
+      s.vx *= Math.pow(0.5, dt);
+      s.vy *= Math.pow(0.5, dt);
 
       s.x += s.vx * dt;
       s.y += s.vy * dt;
@@ -130,24 +125,23 @@ export function RunningPenguin() {
 
       // Facing follows horizontal motion, with a small dead zone so it does
       // not jitter when nearly still.
-      if (Math.abs(s.vx) > 14) s.facing = s.vx > 0 ? 1 : -1;
+      if (Math.abs(s.vx) > 10) s.facing = s.vx > 0 ? 1 : -1;
 
-      // Hop: only while actually moving, stronger when chasing.
+      // Hop: only while actually moving, tiny and cute.
       const speed = Math.hypot(s.vx, s.vy);
-      if (speed > 24) {
-        s.hopPhase += dt * (s.mode === CHASE ? 15 : 9);
-        s.hop = Math.abs(Math.sin(s.hopPhase)) * (s.mode === CHASE ? 10 : 5);
+      if (speed > 16) {
+        s.hopPhase += dt * (chasing ? 8 : 6);
+        s.hop = Math.abs(Math.sin(s.hopPhase)) * 4;
       } else {
-        s.hop = Math.max(0, s.hop - dt * 30);
+        s.hop = Math.max(0, s.hop - dt * 24);
         s.hopPhase = 0;
       }
 
       // Push the state to the DOM once per frame.
       el.style.transform = `translate3d(${(s.x - 40).toFixed(1)}px, ${(s.y - 52 + -s.hop).toFixed(1)}px, 0) scaleX(${s.facing})`;
       el.dataset.mode = s.mode;
+      el.dataset.petted = String(s.petted);
 
-      // Nudge React only for the sleepy/happy bubble, at most ~4x per second.
-      setTick((value) => (value + 1) % 4 === 0 ? value + 4 : value + 0);
       raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
@@ -165,25 +159,45 @@ export function RunningPenguin() {
     };
   }, []);
 
+  // Tapping the penguin toggles follow-me mode. The runner loop reads the
+  // mode straight off the shared state ref, so no re-render is needed.
+  const pet = () => {
+    const s = state.current;
+    s.petted += 1;
+    const now = performance.now();
+    if (s.mode === CHASE) {
+      s.mode = REST;
+      s.modeUntil = now + 1400;
+    } else {
+      s.mode = CHASE;
+      // Stay with you until petted again; settle after 20s on her own.
+      s.modeUntil = now + 20000;
+    }
+    setTick((value) => value + 1);
+  };
+
   const s = state.current;
   const resting = s.mode === REST;
   const chasing = s.mode === CHASE;
 
   return (
-    <div
+    <button
       ref={ref}
-      className="pointer-events-none fixed left-0 top-0 z-40 hidden h-24 w-20 select-none lg:block"
-      aria-hidden="true"
+      type="button"
+      onClick={pet}
+      aria-label={chasing ? `${petName} is following you — tap to say goodbye` : `Pet ${petName} — she will follow your cursor`}
+      className="pointer-events-auto fixed left-0 top-0 z-40 hidden h-24 w-20 cursor-pointer select-none lg:block"
       data-mode={s.mode}
+      title={chasing ? "Tap to let her wander" : "Tap and she will follow your cursor"}
     >
-      {resting && (
-        <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded-full bg-card/95 px-2 py-0.5 text-[11px] font-bold text-muted-foreground shadow-sm">
-          zzz
+      {chasing && (
+        <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded-full bg-card/95 px-2 py-0.5 text-[11px] font-bold text-foreground/80 shadow-sm">
+          ♥
         </span>
       )}
-      {chasing && !resting && tick % 8 === 0 && (
-        <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded-full bg-card/95 px-2 py-0.5 text-[11px] font-bold text-foreground/80 shadow-sm">
-          !
+      {resting && !chasing && (
+        <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded-full bg-card/95 px-2 py-0.5 text-[11px] font-bold text-muted-foreground shadow-sm">
+          zzz
         </span>
       )}
       <Penguin
@@ -193,7 +207,7 @@ export function RunningPenguin() {
         className="h-20 w-20 drop-shadow-md"
         title={`${petName} exploring the page`}
       />
-    </div>
+    </button>
   );
 }
 
