@@ -149,7 +149,13 @@ export const monthLabel = (key) => {
   return new Date(y, m - 1, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
 };
 
-export const todayISO = () => new Date().toISOString().slice(0, 10);
+// Local calendar date, not UTC: toISOString() would stamp a transaction made
+// shortly after local midnight (GMT+8) with the previous day, shifting it into
+// the wrong month bucket on the insights charts.
+export const todayISO = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+};
 
 // Level curve: each level needs a little more than the last.
 export const xpForLevel = (level = 1) => 100 + (Math.max(1, level) - 1) * 25;

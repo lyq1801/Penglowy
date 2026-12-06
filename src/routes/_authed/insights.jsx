@@ -6,15 +6,22 @@ import { BackHeader } from "@/components/BackHeader";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { SectionCard } from "@/components/SectionCard";
 import { buildContext } from "@/lib/aiContext";
-import { detectBehaviour, monthlySeries, predictMonth, summarize } from "@/lib/analytics";
+import { detectBehaviour, dailySeries, monthlySeries, predictMonth, summarize, weeklySeries } from "@/lib/analytics";
 import { categoryLabel, formatMoney } from "@/lib/finance";
 import { aiInsights } from "@/lib/server-fns";
 import { useFinance } from "@/lib/useFinance";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authed/insights")({
   head: () => ({ meta: [{ title: "Insights · Penglowy" }] }),
   component: InsightsPage,
 });
+
+const PERIODS = [
+  { id: "daily", label: "Daily", build: (transactions) => dailySeries(transactions, 14) },
+  { id: "weekly", label: "Weekly", build: (transactions) => weeklySeries(transactions, 6) },
+  { id: "monthly", label: "Monthly", build: (transactions) => monthlySeries(transactions, 6) },
+];
 
 function InsightsPage() {
   const { profile, transactions } = useFinance();
@@ -22,7 +29,8 @@ function InsightsPage() {
   const summary = summarize(transactions, profile);
   const prediction = predictMonth(summary);
   const behaviour = detectBehaviour(transactions);
-  const series = monthlySeries(transactions, 6);
+  const [period, setPeriod] = useState("monthly");
+  const series = PERIODS.find((option) => option.id === period).build(transactions);
   const max = Math.max(...series.map((month) => month.expense), 1);
   const runInsights = useServerFn(aiInsights);
 
@@ -89,18 +97,45 @@ function InsightsPage() {
           </div>
         </div>
 
-        <SectionCard title="Monthly spending" subtitle="Last six months of expenses">
+        <SectionCard
+          title="Spending"
+          subtitle={
+            period === "daily"
+              ? "Daily expenses over the last two weeks"
+              : period === "weekly"
+                ? "Weekly expenses over the last six weeks"
+                : "Last six months of expenses"
+          }
+          action={
+            <div className="flex gap-1 rounded-full bg-muted p-1">
+              {PERIODS.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => setPeriod(option.id)}
+                  aria-pressed={period === option.id}
+                  className={cn(
+                    "min-h-8 rounded-full px-3 text-xs font-bold transition-colors",
+                    period === option.id ? "bg-card text-foreground shadow-sm" : "text-muted-foreground",
+                  )}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          }
+        >
           <div className="flex h-40 items-end justify-between gap-2">
-            {series.map((month) => (
-              <div key={month.key} className="flex flex-1 flex-col items-center gap-2">
+            {series.map((bucket) => (
+              <div key={bucket.key} className="flex min-w-0 flex-1 flex-col items-center gap-2">
                 <div className="flex w-full flex-1 items-end">
                   <div
                     className="w-full rounded-t-xl bg-primary transition-all"
-                    style={{ height: `${Math.max(4, (month.expense / max) * 100)}%` }}
-                    title={formatMoney(month.expense, currency)}
+                    style={{ height: `${Math.max(4, (bucket.expense / max) * 100)}%` }}
+                    title={formatMoney(bucket.expense, currency)}
                   />
                 </div>
-                <span className="text-xs font-bold text-muted-foreground">{month.label}</span>
+                <span className="max-w-full truncate text-xs font-bold text-muted-foreground">{bucket.label}</span>
               </div>
             ))}
           </div>

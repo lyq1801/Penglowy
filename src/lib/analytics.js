@@ -1,4 +1,5 @@
 import { monthKey } from "@/lib/finance";
+import { dayISO, weekLabel } from "@/lib/weekly";
 
 const sum = (rows) => rows.reduce((total, row) => total + (Number(row.amount) || 0), 0);
 
@@ -106,4 +107,47 @@ export function monthlySeries(transactions = [], months = 6) {
       income: sum(rows.filter((t) => t.type === "income")),
     };
   });
+}
+
+// Spending grouped by day, over the last `days` calendar days including today.
+// Dates are plain YYYY-MM-DD strings in the records, so grouping compares them
+// directly without constructing Date objects (no timezone drift).
+export function dailySeries(transactions = [], days = 14) {
+  const today = new Date();
+  return Array.from({ length: days }, (_, index) => {
+    const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (days - 1 - index));
+    const iso = dayISO(date);
+    const rows = transactions.filter((t) => t.date === iso && t.type === "expense");
+    return {
+      key: iso,
+      label: date.toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
+      expense: sum(rows),
+      income: sum(transactions.filter((t) => t.date === iso && t.type === "income")),
+    };
+  });
+}
+
+// Monday-to-Sunday weeks, mirroring the weekly report's week definition.
+export function weeklySeries(transactions = [], weeks = 6) {
+  const start = startOfCurrentWeek();
+  return Array.from({ length: weeks }, (_, index) => {
+    const weekStart = new Date(start.getFullYear(), start.getMonth(), start.getDate() - (weeks - 1 - index) * 7);
+    const end = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + 6);
+    const startISO = dayISO(weekStart);
+    const endISO = dayISO(end);
+    const rows = transactions.filter((t) => t.date >= startISO && t.date <= endISO && t.type === "expense");
+    return {
+      key: startISO,
+      label: weekLabel(weekStart),
+      expense: sum(rows),
+      income: sum(transactions.filter((t) => t.date >= startISO && t.date <= endISO && t.type === "income")),
+    };
+  });
+}
+
+function startOfCurrentWeek() {
+  const today = new Date();
+  const date = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  date.setDate(date.getDate() - ((date.getDay() + 6) % 7));
+  return date;
 }
