@@ -1,0 +1,1 @@
+[{"endpoint":"GET /api/apps","summary":"List apps"},{"endpoint":"GET /api/fonts","summary":"List workspace fonts"}]

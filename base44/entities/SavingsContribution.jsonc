@@ -1,0 +1,82 @@
+{
+  "name": "SavingsContribution",
+  "type": "object",
+  "description": "One deposit into or withdrawal from a savings pot.",
+  "properties": {
+    "pot_id": {
+      "type": "string"
+    },
+    "pot_name": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "deposit",
+        "withdraw"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "deposit"
+    },
+    "note": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "description": "YYYY-MM-DD"
+    }
+  },
+  "required": [
+    "pot_id",
+    "amount",
+    "kind",
+    "date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

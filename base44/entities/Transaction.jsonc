@@ -1,0 +1,123 @@
+{
+  "type": "object",
+  "name": "Transaction",
+  "description": "One income or expense record.",
+  "properties": {
+    "amount": {
+      "type": "number",
+      "description": "Positive amount"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "expense",
+        "income"
+      ],
+      "enumColors": [
+        "red",
+        "green"
+      ],
+      "default": "expense"
+    },
+    "category": {
+      "type": "string",
+      "description": "Category id: a built-in id or a custom Category record id",
+      "default": "food"
+    },
+    "description": {
+      "type": "string"
+    },
+    "merchant": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "description": "YYYY-MM-DD"
+    },
+    "account": {
+      "type": "string",
+      "default": "Cash wallet"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "receipt",
+        "bank",
+        "photo",
+        "subscription",
+        "split"
+      ],
+      "enumColors": [
+        "gray",
+        "purple",
+        "blue",
+        "pink",
+        "yellow",
+        "green"
+      ],
+      "default": "manual"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "subscription_id": {
+      "type": "string",
+      "description": "Set when the record came from a subscription payment"
+    },
+    "split_bill_id": {
+      "type": "string",
+      "description": "Set when the record is the member's own share of a split bill"
+    }
+  },
+  "required": [
+    "amount",
+    "type",
+    "category",
+    "date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

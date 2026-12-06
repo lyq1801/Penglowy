@@ -1,0 +1,131 @@
+{
+  "name": "BillSplit",
+  "type": "object",
+  "description": "One shared restaurant bill the organiser is splitting with friends.",
+  "properties": {
+    "restaurant": {
+      "type": "string",
+      "description": "Restaurant or place the bill came from"
+    },
+    "currency": {
+      "type": "string",
+      "default": "MYR"
+    },
+    "items": {
+      "type": "array",
+      "description": "Line items: id, name, qty and amount (line total)",
+      "items": {
+        "type": "object"
+      }
+    },
+    "subtotal": {
+      "type": "number",
+      "default": 0
+    },
+    "service_charge": {
+      "type": "number",
+      "default": 0
+    },
+    "tax": {
+      "type": "number",
+      "default": 0
+    },
+    "discount": {
+      "type": "number",
+      "default": 0
+    },
+    "total": {
+      "type": "number",
+      "default": 0
+    },
+    "allocation": {
+      "type": "string",
+      "description": "How service charge, tax and discount are spread",
+      "enum": [
+        "proportional",
+        "equal"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "proportional"
+    },
+    "status": {
+      "type": "string",
+      "description": "open while friends join and pick items, finalized once shares are locked",
+      "enum": [
+        "open",
+        "finalized"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "open"
+    },
+    "organiser_name": {
+      "type": "string"
+    },
+    "invite_token": {
+      "type": "string",
+      "description": "Secret token in the guest invitation link"
+    },
+    "token_expires_at": {
+      "type": "string",
+      "description": "ISO timestamp after which the invite link stops working"
+    },
+    "finalized_at": {
+      "type": "string"
+    },
+    "receipt_uri": {
+      "type": "string",
+      "description": "Private storage uri of the scanned receipt photo"
+    }
+  },
+  "required": [
+    "restaurant",
+    "total"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

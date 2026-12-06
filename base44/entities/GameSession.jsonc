@@ -1,0 +1,102 @@
+{
+  "name": "GameSession",
+  "type": "object",
+  "description": "One minigame round. Created when a game starts and marked claimed when its reward is paid, so a reward can never be collected twice.",
+  "properties": {
+    "game": {
+      "type": "string",
+      "enum": [
+        "catch_fish",
+        "memory_match",
+        "penguin_cafe",
+        "ice_puzzle",
+        "rhythm_dance"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "green",
+        "yellow"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "claimed"
+      ],
+      "enumColors": [
+        "gray",
+        "green"
+      ],
+      "default": "pending"
+    },
+    "date_key": {
+      "type": "string",
+      "description": "YYYY-MM-DD the round was played, used for the daily limit"
+    },
+    "score": {
+      "type": "number",
+      "default": 0
+    },
+    "coins": {
+      "type": "number",
+      "default": 0
+    },
+    "xp": {
+      "type": "number",
+      "default": 0
+    },
+    "bond": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "game",
+    "status",
+    "date_key"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

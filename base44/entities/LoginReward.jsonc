@@ -1,0 +1,67 @@
+{
+  "name": "LoginReward",
+  "type": "object",
+  "description": "One claimed daily login reward, one per member per day.",
+  "properties": {
+    "date_key": {
+      "type": "string",
+      "description": "YYYY-MM-DD in the member's timezone"
+    },
+    "streak": {
+      "type": "number"
+    },
+    "coins": {
+      "type": "number"
+    },
+    "milestone": {
+      "type": "number",
+      "description": "Milestone day reached, 0 when none"
+    }
+  },
+  "required": [
+    "date_key",
+    "coins",
+    "streak"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

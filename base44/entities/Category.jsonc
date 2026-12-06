@@ -1,0 +1,78 @@
+{
+  "name": "Category",
+  "type": "object",
+  "description": "A member's own custom transaction category.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Shown on every transaction and chart"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "expense",
+        "income"
+      ],
+      "enumColors": [
+        "pink",
+        "green"
+      ],
+      "default": "expense"
+    },
+    "icon": {
+      "type": "string",
+      "default": "sparkles",
+      "description": "Icon key from the app icon set"
+    },
+    "color": {
+      "type": "string",
+      "default": "lavender",
+      "description": "Pastel palette key"
+    }
+  },
+  "required": [
+    "name",
+    "type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
