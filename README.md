@@ -2,7 +2,7 @@
 
 **Penglowy** is a penguin-themed personal finance companion web app. Track your money, and a clay-styled penguin mascot grows with your habits: feed it, dress it up, play minigames with it, and let it wander around the screen while you manage your budget.
 
-**Live app:** https://penglowy-73857d75.base44.app
+**Live app:** [https://penglowy-73857d75.base44.app](https://penglowy-d8e25a15.base44.app/)
 **Built for:** a hackathon submission — judges can register a free account and try everything.
 
 ## What Penglowy does
