@@ -5,6 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { BackHeader } from "@/components/BackHeader";
+import { Penguin } from "@/components/Penguin";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -20,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/AuthContext";
 import { useTheme } from "@/lib/ThemeProvider";
 import { deleteAccount } from "@/lib/server-fns";
+import { useFinance } from "@/lib/useFinance";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authed/settings")({
@@ -33,12 +35,30 @@ const THEMES = [
   { id: "system", label: "System", icon: Monitor },
 ];
 
+// Companion scarf colour templates — the same choices as onboarding.
+const COMPANION_COLOURS = [
+  { id: "classic", label: "Charcoal", blurb: "Classic scarf, cozy soul." },
+  { id: "mint", label: "Minty", blurb: "Fresh and full of plans." },
+  { id: "lavender", label: "Lilac", blurb: "Dreamy but diligent." },
+];
+
 function SettingsPage() {
   const { user, logout } = useAuth();
   const { theme, setTheme } = useTheme();
+  const { profile, updateProfile } = useFinance();
   const runDelete = useServerFn(deleteAccount);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+
+  const setCompanionColour = async (variant) => {
+    if (!profile || profile.pet_variant === variant) return;
+    try {
+      await updateProfile({ pet_variant: variant });
+      toast.success("Your penguin has a new scarf!");
+    } catch {
+      toast.error("Could not update the scarf colour. Try again.");
+    }
+  };
 
   const removeAccount = async () => {
     setBusy(true);
@@ -87,6 +107,29 @@ function SettingsPage() {
               >
                 <option.icon className="h-4 w-4" aria-hidden="true" />
                 {option.label}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-[var(--radius)] border border-border bg-card p-5 shadow-sm">
+          <h2 className="text-base font-bold">Companion colour</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Pick your penguin's scarf template. It changes everywhere your penguin appears.</p>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {COMPANION_COLOURS.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setCompanionColour(option.id)}
+                aria-pressed={profile?.pet_variant === option.id}
+                className={cn(
+                  "flex min-h-[8.5rem] flex-col items-center justify-center gap-1.5 rounded-2xl border p-2 text-center transition-colors",
+                  profile?.pet_variant === option.id ? "border-primary bg-accent" : "border-border bg-background text-muted-foreground",
+                )}
+              >
+                <Penguin variant={option.id} className="h-20 w-20" title={`${option.label} scarf`} />
+                <span className="text-sm font-bold text-foreground">{option.label}</span>
+                <span className="text-[11px] leading-tight">{option.blurb}</span>
               </button>
             ))}
           </div>
