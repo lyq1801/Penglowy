@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/AuthContext";
-import { useTheme } from "@/lib/ThemeProvider";
+import { COLOUR_THEMES, useTheme } from "@/lib/ThemeProvider";
 import { deleteAccount } from "@/lib/server-fns";
 import { useFinance } from "@/lib/useFinance";
 import { cn } from "@/lib/utils";
@@ -44,7 +44,7 @@ const COMPANION_COLOURS = [
 
 function SettingsPage() {
   const { user, logout } = useAuth();
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, colour, setColourTheme } = useTheme();
   const { profile, updateProfile } = useFinance();
   const runDelete = useServerFn(deleteAccount);
   const [busy, setBusy] = useState(false);
@@ -106,6 +106,32 @@ function SettingsPage() {
                 )}
               >
                 <option.icon className="h-4 w-4" aria-hidden="true" />
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-[var(--radius)] border border-border bg-card p-5 shadow-sm">
+          <h2 className="text-base font-bold">Colour theme</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Pick the palette for the whole website. Works with both light and dark mode.</p>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {COLOUR_THEMES.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setColourTheme(option.id)}
+                aria-pressed={colour === option.id}
+                className={cn(
+                  "flex min-h-20 flex-col items-center justify-center gap-2 rounded-2xl border p-3 text-xs font-bold transition-colors",
+                  colour === option.id ? "border-primary bg-accent text-foreground" : "border-border bg-background text-muted-foreground",
+                )}
+              >
+                <span className="flex gap-1">
+                  {option.swatch.map((shade) => (
+                    <span key={shade} className="h-5 w-5 rounded-full border border-border/60" style={{ backgroundColor: shade }} aria-hidden="true" />
+                  ))}
+                </span>
                 {option.label}
               </button>
             ))}

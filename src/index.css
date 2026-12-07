@@ -225,6 +225,145 @@
   }
 }
 
+
+/* ---- Site colour themes: swap the brand palette via data-theme on <html>. ---- */
+/* Blossom (default): the pastel pink/lavender/mint set defined above. */
+
+[data-theme="ocean"] {
+  --brand-pink: #b8dcf5;
+  --brand-mint: #cdeae4;
+  --brand-lavender: #d6e4f7;
+  --brand-peach: #c9e6f2;
+  --brand-butter: #dceef7;
+  --brand-sky: #a9d3ee;
+  --primary: 205 74% 62%;
+  --accent: 205 80% 93%;
+  --secondary: 195 40% 88%;
+  --muted: 205 30% 92%;
+  --ring: 205 74% 55%;
+  --brand-pink-rgb: 184 220 245;
+  --brand-mint-rgb: 205 234 228;
+  --brand-lavender-rgb: 214 228 247;
+  --brand-peach-rgb: 201 230 242;
+  --brand-butter-rgb: 220 238 247;
+  --brand-sky-rgb: 169 211 238;
+  --chart-1: 205 70% 72%;
+  --chart-2: 170 40% 72%;
+  --chart-3: 220 40% 78%;
+  --chart-4: 190 50% 74%;
+  --chart-5: 210 35% 80%;
+}
+
+[data-theme="meadow"] {
+  --brand-pink: #d9f0c8;
+  --brand-mint: #c8ecd0;
+  --brand-lavender: #e2f0d2;
+  --brand-peach: #dcf0c4;
+  --brand-butter: #eef4cf;
+  --brand-sky: #d4ecc4;
+  --primary: 96 45% 58%;
+  --accent: 96 50% 91%;
+  --secondary: 130 35% 86%;
+  --muted: 100 25% 92%;
+  --ring: 96 45% 48%;
+  --brand-pink-rgb: 217 240 200;
+  --brand-mint-rgb: 200 236 208;
+  --brand-lavender-rgb: 226 240 210;
+  --brand-peach-rgb: 220 240 196;
+  --brand-butter-rgb: 238 244 207;
+  --brand-sky-rgb: 212 236 196;
+  --chart-1: 96 45% 64%;
+  --chart-2: 150 35% 66%;
+  --chart-3: 80 40% 72%;
+  --chart-4: 120 30% 70%;
+  --chart-5: 60 45% 74%;
+}
+
+[data-theme="sunset"] {
+  --brand-pink: #ffd9c2;
+  --brand-mint: #ffe8c9;
+  --brand-lavender: #ffdecf;
+  --brand-peach: #ffcfb0;
+  --brand-butter: #ffe2bd;
+  --brand-sky: #ffd8bd;
+  --primary: 22 90% 66%;
+  --accent: 22 90% 92%;
+  --secondary: 35 60% 86%;
+  --muted: 25 50% 92%;
+  --ring: 22 85% 58%;
+  --brand-pink-rgb: 255 217 194;
+  --brand-mint-rgb: 255 232 201;
+  --brand-lavender-rgb: 255 222 207;
+  --brand-peach-rgb: 255 207 176;
+  --brand-butter-rgb: 255 226 189;
+  --brand-sky-rgb: 255 216 189;
+  --chart-1: 22 85% 70%;
+  --chart-2: 40 75% 68%;
+  --chart-3: 8 70% 74%;
+  --chart-4: 30 70% 72%;
+  --chart-5: 50 65% 74%;
+}
+
+.dark[data-theme="ocean"] {
+  --brand-pink: #3d5878;
+  --brand-mint: #3c6458;
+  --brand-lavender: #42597b;
+  --brand-peach: #38556e;
+  --brand-butter: #3e5870;
+  --brand-sky: #33506b;
+  --primary: 205 60% 58%;
+  --accent: 205 30% 24%;
+  --secondary: 200 25% 26%;
+  --muted: 205 22% 22%;
+  --ring: 205 60% 55%;
+  --brand-pink-rgb: 61 88 120;
+  --brand-mint-rgb: 60 100 88;
+  --brand-lavender-rgb: 66 89 123;
+  --brand-peach-rgb: 56 85 110;
+  --brand-butter-rgb: 62 88 112;
+  --brand-sky-rgb: 51 80 107;
+}
+
+.dark[data-theme="meadow"] {
+  --brand-pink: #4a6438;
+  --brand-mint: #3f6a49;
+  --brand-lavender: #526b3e;
+  --brand-peach: #52653a;
+  --brand-butter: #5d6b3a;
+  --brand-sky: #4c6b3e;
+  --primary: 96 45% 52%;
+  --accent: 100 28% 24%;
+  --secondary: 130 22% 26%;
+  --muted: 100 20% 22%;
+  --ring: 96 45% 48%;
+  --brand-pink-rgb: 74 100 56;
+  --brand-mint-rgb: 63 106 73;
+  --brand-lavender-rgb: 82 107 62;
+  --brand-peach-rgb: 82 101 58;
+  --brand-butter-rgb: 93 107 58;
+  --brand-sky-rgb: 76 107 62;
+}
+
+.dark[data-theme="sunset"] {
+  --brand-pink: #7a4a34;
+  --brand-mint: #7a5c34;
+  --brand-lavender: #7c4636;
+  --brand-peach: #84502c;
+  --brand-butter: #7d5630;
+  --brand-sky: #7a4a38;
+  --primary: 22 80% 60%;
+  --accent: 22 35% 24%;
+  --secondary: 30 28% 26%;
+  --muted: 24 24% 22%;
+  --ring: 22 80% 56%;
+  --brand-pink-rgb: 122 74 52;
+  --brand-mint-rgb: 122 92 52;
+  --brand-lavender-rgb: 124 70 54;
+  --brand-peach-rgb: 132 80 44;
+  --brand-butter-rgb: 125 86 48;
+  --brand-sky-rgb: 122 74 56;
+}
+
 @keyframes pg-slide-in {
   from {
     opacity: 0;
