@@ -35,7 +35,7 @@ export function HeroArrival({ name, greeting, coins, petName, petLevel, xp, xpTa
         </div>
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-end sm:justify-end">
           <div className="rounded-3xl bg-card/40 p-2">
-            <Penguin outfit={outfit} variant={variant} stage={petStage(petLevel).id} className="h-32 w-32 lg:h-40 lg:w-40" title={`${petName} the penguin`} />
+            <Penguin outfit={outfit} variant={variant} stage={petStage(petLevel).id} className="h-44 w-44 sm:h-32 sm:w-32 lg:h-40 lg:w-40" title={`${petName} the penguin`} />
           </div>
           <div className="w-44 sm:w-36">
             <div className="flex items-center justify-between text-xs font-semibold">

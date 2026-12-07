@@ -215,7 +215,7 @@ export function AppShell() {
       </div>
 
       <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 backdrop-blur lg:hidden">
-        <div className="mx-auto flex max-w-md items-stretch justify-between px-2">
+        <div className="mx-auto flex max-w-md items-stretch justify-between px-1">
           {TABS.map((tab) => {
             const active = tabKeyFor(pathname) === tab.key;
             return (
@@ -225,18 +225,18 @@ export function AppShell() {
                 onClick={() => onTab(tab)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-[3.25rem] min-w-11 flex-1 flex-col items-center justify-center gap-1 rounded-2xl py-1.5 text-xs font-semibold transition-colors",
+                  "flex min-h-[3.25rem] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 text-[11px] font-semibold transition-colors",
                   active ? "text-foreground" : "text-muted-foreground",
                 )}
               >
                 <span
                   className={cn(
-                    "flex h-9 w-9 items-center justify-center rounded-full transition-colors",
+                    "flex h-8 w-8 items-center justify-center rounded-full transition-colors",
                     active && "bg-accent",
                     tab.center && "bg-brand-pink/70 text-foreground",
                   )}
                 >
-                  <tab.icon className="h-5 w-5" aria-hidden="true" />
+                  <tab.icon className="h-[18px] w-[18px]" aria-hidden="true" />
                 </span>
                 {tab.label}
               </button>
