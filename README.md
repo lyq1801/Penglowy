@@ -68,3 +68,5 @@ base44/              # entity definitions (data schema)
 ## Credits
 
 Built with Base44 (TanStack Start). The penguin artwork is a clay-render illustration; accessories and the running animation are drawn in code around it.
+
+**Development:** Code written by **ILMUcode**, powered by `ilmu-glm-5.3-flash` — the AI coding agent of the ILMUcode platform.
