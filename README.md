@@ -67,6 +67,8 @@ base44/              # entity definitions (data schema)
 
 ## Credits
 
-Built with Base44 (TanStack Start). The penguin artwork is a clay-render illustration; accessories and the running animation are drawn in code around it.
+**Built on [Base44](https://base44.com)** — the app's foundation, full-stack architecture, backend entities, authentication, hosting, and AI capabilities (receipt scanner, companion chat, weekly reports via the Base44 AI gateway) were built on the Base44 platform.
 
 **Development:** Code written by **ILMUcode**, powered by `ilmu-glm-5.3-flash` — the AI coding agent of the ILMUcode platform.
+
+The penguin artwork is a clay-render illustration; accessories and the running animation are drawn in code around it.
